@@ -2725,11 +2725,21 @@ public class ContactsProvider2 extends SQLiteContentProvider implements OnAccoun
                 return deleteStatusUpdates(selection, selectionArgs);
             }
 
+            case CONTACTS_STREQUENT: {
+                return clearFrequentlyCalled();
+            }
+
             default: {
                 mSyncToNetwork = true;
                 return mLegacyApiSupport.delete(uri, selection, selectionArgs);
             }
         }
+    }
+
+    private int clearFrequentlyCalled() {
+        ContentValues contentValues = new ContentValues();
+        contentValues.put(ContactsContract.Contacts.TIMES_CONTACTED, 0);
+        return mDb.update(Tables.CONTACTS, contentValues, null, null);
     }
 
     private static boolean readBooleanQueryParameter(Uri uri, String name, boolean defaultValue) {
