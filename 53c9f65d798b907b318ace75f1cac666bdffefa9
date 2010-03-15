@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAv3///5U\u003d",
+        "filename": "src/com/android/providers/contacts/ContactsProvider.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1006166
+      },
+      "writtenOn": "2010-03-15T18:31:41Z",
+      "side": 1,
+      "message": "the token logic moved to NameSplitter$NameTokenizer during the Eclair rewrite.",
+      "revId": "53c9f65d798b907b318ace75f1cac666bdffefa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
