@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAwX///RQ\u003d",
+        "filename": "src/com/android/providers/contacts/ContactsProvider2.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2010-04-12T22:44:40Z",
+      "side": 1,
+      "message": "Please do not reorder the imports.",
+      "revId": "1c97e2adf49a6134f5087c95f545fc62b0cea90b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
