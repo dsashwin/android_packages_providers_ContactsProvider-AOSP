@@ -27,6 +27,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.UriMatcher;
 import android.content.res.AssetFileDescriptor;
+import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.database.Cursor;
 import android.database.CursorJoiner;
@@ -78,6 +79,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -1961,6 +1963,16 @@ public class ContactsProvider extends AbstractSyncableContentProvider {
             mAccounts = new Account[accountsArray.length];
             System.arraycopy(accountsArray, 0, mAccounts, 0, mAccounts.length);
         }
+    }
+
+    @Override
+    public void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+
+        final SQLiteDatabase db = getDatabase();
+
+        Locale locale = newConfig.locale;
+        db.setLocale(locale);
     }
 
     private void ensureSyncAccountIsSet(ContentValues values) {
