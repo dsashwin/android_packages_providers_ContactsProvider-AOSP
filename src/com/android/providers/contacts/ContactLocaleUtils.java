@@ -102,7 +102,7 @@ public class ContactLocaleUtils {
                 final Token token = tokens.get(i);
                 if (Token.PINYIN == token.type) {
                     keyPinyin.insert(0, token.target);
-                    if (i == tokenCount-1) {
+                    if (i == tokenCount - 1) {
                         // Use all characters of the last token
                         keyInitial.insert(0, token.target);
                     } else {
@@ -118,7 +118,7 @@ public class ContactLocaleUtils {
                         keyOrignal.insert(0, ' ');
                     }
                     keyPinyin.insert(0, token.source);
-                    if (i == tokenCount-1) {
+                    if (i == tokenCount - 1) {
                         // Use all characters of the last token
                         keyInitial.insert(0, token.source);
                     } else {
