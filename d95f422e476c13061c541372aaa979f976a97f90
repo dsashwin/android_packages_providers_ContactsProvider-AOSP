@@ -33,6 +33,24 @@
       "revId": "d95f422e476c13061c541372aaa979f976a97f90",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA7H///xQ\u003d",
+        "filename": "src/com/android/providers/contacts/ContactLocaleUtils.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1001276
+      },
+      "writtenOn": "2010-09-01T05:37:28Z",
+      "side": 1,
+      "message": "I have a question that:\nIs it necessary to keep the initial of the name which has only one token?\ne.g. for the name Bai, there are two keys: \"bai\" and \"b\". I think the \"b\" is safe to be removed and not affect the lookup result. Is that right? If yes, I can do it along with this patch.",
+      "parentUuid": "AAAA7H///xc\u003d",
+      "revId": "d95f422e476c13061c541372aaa979f976a97f90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
