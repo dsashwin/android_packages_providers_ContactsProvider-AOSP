@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAA7H///xg\u003d",
+        "filename": "src/com/android/providers/contacts/ContactLocaleUtils.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1004518
+      },
+      "writtenOn": "2010-09-01T03:52:48Z",
+      "side": 1,
+      "message": "Please add the comment about why all characters of the last token are used.",
+      "revId": "d95f422e476c13061c541372aaa979f976a97f90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA7H///xc\u003d",
+        "filename": "src/com/android/providers/contacts/ContactLocaleUtils.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1004518
+      },
+      "writtenOn": "2010-09-01T03:52:48Z",
+      "side": 1,
+      "message": "As the keyInitial and keyPinyin are same when i \u003d\u003d tokenCount - 1, Let\u0027s not add the same key explicitly.",
+      "revId": "d95f422e476c13061c541372aaa979f976a97f90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
