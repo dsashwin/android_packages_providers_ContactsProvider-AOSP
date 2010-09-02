@@ -27,18 +27,27 @@ import java.util.Locale;
 
 import com.android.providers.contacts.ContactLocaleUtils;
 
+/**
+ * Unit tests for {@link ContactLocaleUtils}.
+ *
+ * Run the test like this:
+ * <code>
+ * adb shell am instrument -e class com.android.providers.contacts.ContactLocaleUtilsTest -w \
+ *         com.android.providers.contacts.tests/android.test.InstrumentationTestRunner
+ * </code>
+ */
 public class ContactLocaleUtilsTest extends AndroidTestCase {
     private static final String LATIN_NAME = "John Smith";
     private static final String CHINESE_NAME = "\u675C\u9D51";
     private static final String CHINESE_LATIN_MIX_NAME_1 = "D\u675C\u9D51";
     private static final String CHINESE_LATIN_MIX_NAME_2 = "MARY \u675C\u9D51";
     private static final String[] CHINESE_NAME_KEY = {"\u9D51", "\u675C\u9D51", "JUAN", "DUJUAN",
-            "J", "DJ"};
+            "DJUAN"};
     private static final String[] CHINESE_LATIN_MIX_NAME_1_KEY = {"\u9D51", "\u675C\u9D51",
-        "D \u675C\u9D51", "JUAN", "DUJUAN", "J", "DJ", "D DUJUAN", "DDJ"};
+        "D \u675C\u9D51", "JUAN", "DUJUAN", "DJUAN", "D DUJUAN", "DDJUAN"};
     private static final String[] CHINESE_LATIN_MIX_NAME_2_KEY = {"\u9D51", "\u675C\u9D51",
-        "MARY \u675C\u9D51", "JUAN", "DUJUAN", "MARY DUJUAN", "J", "DJ", "MDJ"};
-    private static final String[] LATIN_NAME_KEY = {"John Smith", "Smith", "JS", "S"};
+        "MARY \u675C\u9D51", "JUAN", "DUJUAN", "MARY DUJUAN", "DJUAN", "MDJUAN"};
+    private static final String[] LATIN_NAME_KEY = {"John Smith", "Smith", "JSmith"};
 
 
     private ContactLocaleUtils mContactLocaleUtils = ContactLocaleUtils.getIntance();
