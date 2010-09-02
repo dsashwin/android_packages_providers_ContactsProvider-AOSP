@@ -102,7 +102,19 @@ public class ContactLocaleUtils {
                 final Token token = tokens.get(i);
                 if (Token.PINYIN == token.type) {
                     keyPinyin.insert(0, token.target);
-                    keyInitial.insert(0, token.target.charAt(0));
+                    // One pinyin initial may match many contacts.
+                    // E.g. looking up BT can get Bai Tao, Bai Ting, Bi Teng, Bao Tou and etc.
+                    // Using all characters of the last token can narrow the lookup results 
+                    // much more with an additional input.
+                    // That means BTao for Bai Tao, BTing for Bai Ting, BTeng for Bi Teng
+                    // and so on.
+                    if (i == tokenCount - 1) {
+                        // Use all characters of the last token
+                        keyInitial.insert(0, token.target);
+                    } else {
+                        // Use the first character of other tokens
+                        keyInitial.insert(0, token.target.charAt(0));
+                    }
                 } else if (Token.LATIN == token.type) {
                     // Avoid adding space at the end of String.
                     if (keyPinyin.length() > 0) {
@@ -112,12 +124,20 @@ public class ContactLocaleUtils {
                         keyOrignal.insert(0, ' ');
                     }
                     keyPinyin.insert(0, token.source);
-                    keyInitial.insert(0, token.source.charAt(0));
+                    if (i == tokenCount - 1) {
+                        // Use all characters of the last token
+                        keyInitial.insert(0, token.source);
+                    } else {
+                        // Use the first character of other tokens
+                        keyInitial.insert(0, token.source.charAt(0));
+                    }
                 }
                 keyOrignal.insert(0, token.source);
                 keys.add(keyOrignal.toString());
                 keys.add(keyPinyin.toString());
-                keys.add(keyInitial.toString());
+                if (i != tokenCount - 1) {
+                    keys.add(keyInitial.toString());
+                }
             }
             return keys.iterator();
         }

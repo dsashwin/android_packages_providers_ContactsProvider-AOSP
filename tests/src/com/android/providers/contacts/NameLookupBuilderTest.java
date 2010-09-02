@@ -195,9 +195,8 @@ public class NameLookupBuilderTest extends TestCase {
                 "(6:\u695A\u8FAD)" +
                 "(6:CI)" +
                 "(6:\u8FAD)" +
-                "(6:CHUCI)" +
-                "(6:CC)" +
-                "(6:C)", mBuilder.inserted());
+                "(6:CCI)" +
+                "(6:CHUCI)", mBuilder.inserted());
     }
 
     public void testMultiwordName() {
