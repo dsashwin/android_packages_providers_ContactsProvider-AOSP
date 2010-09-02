@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAA7H///h0\u003d",
+        "filename": "src/com/android/providers/contacts/ContactLocaleUtils.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1004518
+      },
+      "writtenOn": "2010-09-02T03:21:43Z",
+      "side": 1,
+      "message": "I would use your code in patch 2 and modify this line as\n\nif (i !\u003d tokenCount - 1) {\n    keys.add(keyInitial.toString());\n}",
+      "revId": "4c83331f2b7825ed140eb490ac435ee66339e80d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
