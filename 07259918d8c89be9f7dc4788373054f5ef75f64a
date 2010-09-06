@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAA7H///Mc\u003d",
+        "filename": "src/com/android/providers/contacts/ContactLocaleUtils.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1004518
+      },
+      "writtenOn": "2010-09-06T07:49:02Z",
+      "side": 1,
+      "message": "Please remove it",
+      "parentUuid": "AAAA7H///g0\u003d",
+      "revId": "07259918d8c89be9f7dc4788373054f5ef75f64a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAA7H///g4\u003d",
         "filename": "tests/src/com/android/providers/contacts/ContactLocaleUtilsTest.java",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2010-09-02T12:47:22Z",
       "side": 1,
       "message": "Add comments so that other newbies need not do so many homeworks like me to know how to run tests. Copied from GroupsTest.java",
+      "revId": "07259918d8c89be9f7dc4788373054f5ef75f64a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA7H///MY\u003d",
+        "filename": "tests/src/com/android/providers/contacts/ContactLocaleUtilsTest.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1004518
+      },
+      "writtenOn": "2010-09-06T07:49:02Z",
+      "side": 1,
+      "message": "I prefer to remove this comment, this should be the essential skill.",
+      "parentUuid": "AAAA7H///g4\u003d",
       "revId": "07259918d8c89be9f7dc4788373054f5ef75f64a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
