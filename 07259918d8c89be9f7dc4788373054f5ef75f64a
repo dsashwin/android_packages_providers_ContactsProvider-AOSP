@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAA7H///MM\u003d",
+        "filename": "src/com/android/providers/contacts/ContactLocaleUtils.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1001276
+      },
+      "writtenOn": "2010-09-06T09:14:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAA7H///Mc\u003d",
+      "revId": "07259918d8c89be9f7dc4788373054f5ef75f64a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAA7H///g4\u003d",
         "filename": "tests/src/com/android/providers/contacts/ContactLocaleUtilsTest.java",
         "patchSetId": 5
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "I prefer to remove this comment, this should be the essential skill.",
       "parentUuid": "AAAA7H///g4\u003d",
+      "revId": "07259918d8c89be9f7dc4788373054f5ef75f64a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA7H///MQ\u003d",
+        "filename": "tests/src/com/android/providers/contacts/ContactLocaleUtilsTest.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001276
+      },
+      "writtenOn": "2010-09-06T09:14:32Z",
+      "side": 1,
+      "message": "I think it is a good idea. Not only for newbie, but also for experts because it is more convenient and typo-free  to copy \u0026 paste the test command line than type it. And there are other 18 .java files in the same dir have comments like this,",
+      "parentUuid": "AAAA7H///MY\u003d",
       "revId": "07259918d8c89be9f7dc4788373054f5ef75f64a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
