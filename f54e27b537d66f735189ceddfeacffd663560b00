@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAA7n///mg\u003d",
+        "filename": "tests/src/com/android/providers/contacts/ContactLocaleUtilsTest.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1004518
+      },
+      "writtenOn": "2010-09-20T07:25:36Z",
+      "side": 1,
+      "message": "To keep the consistency, I\u0027d prefer to remove this comment",
+      "revId": "f54e27b537d66f735189ceddfeacffd663560b00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
