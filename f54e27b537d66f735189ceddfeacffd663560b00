@@ -16,6 +16,24 @@
       "revId": "f54e27b537d66f735189ceddfeacffd663560b00",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA7n///jU\u003d",
+        "filename": "tests/src/com/android/providers/contacts/ContactLocaleUtilsTest.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001276
+      },
+      "writtenOn": "2010-09-21T08:03:04Z",
+      "side": 1,
+      "message": "Ok, I agree with you. Please remove it if the patch would be merged",
+      "parentUuid": "AAAA7n///mg\u003d",
+      "revId": "f54e27b537d66f735189ceddfeacffd663560b00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
