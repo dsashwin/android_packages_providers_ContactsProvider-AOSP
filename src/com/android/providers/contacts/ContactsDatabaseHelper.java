@@ -56,6 +56,7 @@ import android.provider.ContactsContract.CommonDataKinds.Nickname;
 import android.provider.ContactsContract.CommonDataKinds.Organization;
 import android.provider.ContactsContract.CommonDataKinds.Phone;
 import android.provider.ContactsContract.CommonDataKinds.StructuredName;
+import android.provider.ContactsContract.SpeedDial;
 import android.provider.SocialContract.Activities;
 import android.telephony.PhoneNumberUtils;
 import android.text.TextUtils;
@@ -99,6 +100,12 @@ import java.util.Locale;
         public static final String STATUS_UPDATES = "status_updates";
         public static final String PROPERTIES = "properties";
         public static final String ACCOUNTS = "accounts";
+        //Code added for speed dial support starts
+        /**
+         * Speed Dial Table Name
+         */
+        public static final String SPEED_DIAL = "speed_dial";
+        //Code added for speed dial support ends
 
         public static final String DATA_JOIN_MIMETYPES = "data "
                 + "JOIN mimetypes ON (data.mimetype_id = mimetypes._id)";
@@ -174,6 +181,12 @@ import java.util.Locale;
         public static final String CONTACTS_RESTRICTED = "view_contacts_restricted";
 
         public static final String GROUPS_ALL = "view_groups";
+        //Code added for speed dial support starts
+        /*
+         * Speed dial view
+         */
+        public static final String SPEED_DIAL = "view_speed_dial";
+        //Code added for speed dial support ends
     }
 
     public interface Clauses {
@@ -451,6 +464,16 @@ import java.util.Locale;
         String PROPERTY_VALUE = "property_value";
     }
 
+    //Code added for speed dial support starts
+    /**
+     * Interface for Speed Dial table columns
+     */
+    public interface SpeedDialColumns {
+        public static final String KEY_ID = "key_id";
+        public static final String PHONE_ID = "phone_id";
+    }
+    //Code added for speed dial support ends
+
     /** In-memory cache of previously found MIME-type mappings */
     private final HashMap<String, Long> mMimetypeCache = new HashMap<String, Long>();
     /** In-memory cache of previously found package name mappings */
@@ -640,6 +663,14 @@ import java.util.Locale;
         Log.i(TAG, "Bootstrapping database");
 
         mSyncState.createDatabase(db);
+
+        //Code added for speed dial support starts
+        //Creating Speed Dial Table Structure
+        db.execSQL("CREATE TABLE " +Tables.SPEED_DIAL + "( "+
+                SpeedDial.KEY_ID + " INTEGER PRIMARY KEY,"+
+                SpeedDial.PHONE_ID + " INTEGER"+
+                ");");
+        //Code added for speed dial support ends
 
         // One row per group of contacts corresponding to the same person
         db.execSQL("CREATE TABLE " + Tables.CONTACTS + " (" +
@@ -1030,6 +1061,10 @@ import java.util.Locale;
                 + " END");
 
         db.execSQL("DROP TRIGGER IF EXISTS " + Tables.DATA + "_deleted;");
+
+        //Code added for speed dial support starts
+        //Added the statement to the "data_delete" trigger
+        //Added the statement "DELETE FROM Tables.SPEED_DIAL WHERE phone_id=OLD.Data._ID"
         db.execSQL("CREATE TRIGGER " + Tables.DATA + "_deleted BEFORE DELETE ON " + Tables.DATA
                 + " BEGIN "
                 + "   UPDATE " + Tables.RAW_CONTACTS
@@ -1041,6 +1076,8 @@ import java.util.Locale;
                 + "     WHERE " + StatusUpdatesColumns.DATA_ID + "=OLD." + Data._ID + ";"
                 + "   DELETE FROM " + Tables.NAME_LOOKUP
                 + "     WHERE " + NameLookupColumns.DATA_ID + "=OLD." + Data._ID + ";"
+                + "   DELETE FROM " + Tables.SPEED_DIAL
+                + "     WHERE " + "phone_id" + "=OLD." + Data._ID + ";"
                 + " END");
 
 
@@ -1084,6 +1121,35 @@ import java.util.Locale;
         db.execSQL("DROP VIEW IF EXISTS " + Views.DATA_RESTRICTED + ";");
         db.execSQL("DROP VIEW IF EXISTS " + Views.RAW_CONTACTS_ALL + ";");
         db.execSQL("DROP VIEW IF EXISTS " + Views.RAW_CONTACTS_RESTRICTED + ";");
+        //Code added for speed dial support starts
+        db.execSQL("DROP VIEW IF EXISTS " + Views.SPEED_DIAL + ";");
+        String speedDialColumns =
+                SpeedDial.KEY_ID + ", "
+                + Data.IS_PRIMARY + ", "
+                + Data.IS_SUPER_PRIMARY + ", "
+                + Data.DATA_VERSION + ", "
+                + PackagesColumns.PACKAGE + " AS " + Data.RES_PACKAGE + ","
+                + MimetypesColumns.MIMETYPE + " AS " + Data.MIMETYPE + ", "
+                + Data.DATA1 + " AS " + SpeedDial.PHONE_NUMBER + ", "
+                + Data.DATA2 + " AS " + SpeedDial.PHONE_TYPE + ", "
+                + Data.DATA3 + ", "
+                + Data.DATA4 + ", "
+                + Data.DATA5 + ", "
+                + Data.DATA6 + ", "
+                + Data.DATA7 + ", "
+                + Data.DATA8 + ", "
+                + Data.DATA9 + ", "
+                + Data.DATA10 + ", "
+                + Data.DATA11 + ", "
+                + Data.DATA12 + ", "
+                + Data.DATA13 + ", "
+                + Data.DATA14 + ", "
+                + Data.DATA15 + ", "
+                + Data.SYNC1 + ", "
+                + Data.SYNC2 + ", "
+                + Data.SYNC3 + ", "
+                + Data.SYNC4;
+        //Code added for speed dial support ends
 
         String dataColumns =
                 Data.IS_PRIMARY + ", "
@@ -1181,6 +1247,39 @@ import java.util.Locale;
                 +   MimetypesColumns.CONCRETE_MIMETYPE + "='" + GroupMembership.CONTENT_ITEM_TYPE
                 +   "' AND " + GroupsColumns.CONCRETE_ID + "="
                         + Tables.DATA + "." + GroupMembership.GROUP_ROW_ID + ")";
+
+        //Code added for speed dial support starts
+        String speedDialSelect = "SELECT "
+                + DataColumns.CONCRETE_ID + " AS " + SpeedDial.PHONE_ID + ", "
+                + Data.RAW_CONTACT_ID + ", "
+                + RawContactsColumns.CONCRETE_CONTACT_ID + " AS " + RawContacts.CONTACT_ID + ", "
+                + syncColumns + ", "
+                + speedDialColumns + ", "
+                + contactOptionColumns + ", "
+                + contactNameColumns + ", "
+                + Contacts.LOOKUP_KEY + ", "
+                + Contacts.PHOTO_ID + ", "
+                + Contacts.NAME_RAW_CONTACT_ID + ","
+                + ContactsColumns.LAST_STATUS_UPDATE_ID + ", "
+                + Tables.GROUPS + "." + Groups.SOURCE_ID + " AS " + GroupMembership.GROUP_SOURCE_ID
+                + " FROM " + Tables.SPEED_DIAL + " JOIN " + Tables.DATA +" ON ("
+                + Tables.SPEED_DIAL + "." +SpeedDial.PHONE_ID +" = " + Tables.DATA + "." +Data._ID + ")"
+                + " JOIN " + Tables.MIMETYPES + " ON ("
+                + DataColumns.CONCRETE_MIMETYPE_ID + "=" + MimetypesColumns.CONCRETE_ID + ")"
+                + " JOIN " + Tables.RAW_CONTACTS + " ON ("
+                + DataColumns.CONCRETE_RAW_CONTACT_ID + "=" + RawContactsColumns.CONCRETE_ID + ")"
+                + " JOIN " + Tables.CONTACTS + " ON ("
+                + RawContactsColumns.CONCRETE_CONTACT_ID + "=" + ContactsColumns.CONCRETE_ID + ")"
+                + " JOIN " + Tables.RAW_CONTACTS + " AS name_raw_contact ON("
+                + Contacts.NAME_RAW_CONTACT_ID + "=name_raw_contact." + RawContacts._ID + ")"
+                + " LEFT OUTER JOIN " + Tables.PACKAGES + " ON ("
+                + DataColumns.CONCRETE_PACKAGE_ID + "=" + PackagesColumns.CONCRETE_ID + ")"
+                + " LEFT OUTER JOIN " + Tables.GROUPS + " ON ("
+                + MimetypesColumns.CONCRETE_MIMETYPE + "='" + GroupMembership.CONTENT_ITEM_TYPE
+                + "' AND " + GroupsColumns.CONCRETE_ID + "="
+                + Tables.DATA + "." + GroupMembership.GROUP_ROW_ID + ")";
+        db.execSQL("CREATE VIEW " + Views.SPEED_DIAL + " AS " + speedDialSelect);
+        //Code added for speed dial support ends
 
         db.execSQL("CREATE VIEW " + Views.DATA_ALL + " AS " + dataSelect);
         db.execSQL("CREATE VIEW " + Views.DATA_RESTRICTED + " AS " + dataSelect + " WHERE "
@@ -2964,6 +3063,15 @@ import java.util.Locale;
         }
         return false;
     }
+
+    //Code added for speed dial support starts
+    /**
+     * getSpeedDailview returns speed dial view
+     */
+    public String getSpeedDialView() {
+        return Views.SPEED_DIAL;
+    }
+    //Code added for speed dial support ends
 
     public String getDataView() {
         return getDataView(false);

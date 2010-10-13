@@ -110,6 +110,7 @@ import android.provider.ContactsContract.CommonDataKinds.Phone;
 import android.provider.ContactsContract.CommonDataKinds.Photo;
 import android.provider.ContactsContract.CommonDataKinds.StructuredName;
 import android.provider.ContactsContract.CommonDataKinds.StructuredPostal;
+import android.provider.ContactsContract.SpeedDial;
 import android.telephony.PhoneNumberUtils;
 import android.text.TextUtils;
 import android.util.Log;
@@ -241,6 +242,10 @@ public class ContactsProvider2 extends SQLiteContentProvider implements OnAccoun
     private static final int RAW_CONTACT_ENTITIES = 15001;
 
     private static final int PROVIDER_STATUS = 16001;
+    //Code added for speed dial support starts
+    //Id for speed dial table
+    private static final int SPEED_DIAL = 16002;
+    //Code added for speed dial support ends
 
     private interface DataContactsQuery {
         public static final String TABLE = "data "
@@ -362,6 +367,12 @@ public class ContactsProvider2 extends SQLiteContentProvider implements OnAccoun
     private static final HashMap<String, String> sRawContactsProjectionMap;
     /** Contains the columns from the raw contacts entity view*/
     private static final HashMap<String, String> sRawContactsEntityProjectionMap;
+
+    //Code added for speed dial support starts
+    // hasMap for speed dial columns
+    private static final HashMap<String, String> sSpeedDialProjectionMap;
+    //Code added for speed dial support ends
+
     /** Contains columns from the data view */
     private static final HashMap<String, String> sDataProjectionMap;
     /** Contains columns from the data view */
@@ -503,9 +514,24 @@ public class ContactsProvider2 extends SQLiteContentProvider implements OnAccoun
                 LIVE_FOLDERS_CONTACTS_FAVORITES);
 
         matcher.addURI(ContactsContract.AUTHORITY, "provider_status", PROVIDER_STATUS);
+        //Code added for speed dial support starts
+        matcher.addURI(ContactsContract.AUTHORITY, "speed_dial", SPEED_DIAL);
+        //Code added for speed dial support ends
     }
 
     static {
+
+        //Code added for speed dial support starts
+        sSpeedDialProjectionMap = new HashMap<String, String>();
+        sSpeedDialProjectionMap.put(SpeedDial.KEY_ID, SpeedDial.KEY_ID);
+        sSpeedDialProjectionMap.put(SpeedDial.PHONE_ID, SpeedDial.PHONE_ID);
+        sSpeedDialProjectionMap.put(SpeedDial.PHONE_TYPE, SpeedDial.PHONE_TYPE);
+        sSpeedDialProjectionMap.put(Contacts.DISPLAY_NAME, Contacts.DISPLAY_NAME);
+        sSpeedDialProjectionMap.put(SpeedDial.PHONE_NUMBER, SpeedDial.PHONE_NUMBER);
+        sSpeedDialProjectionMap.put(Contacts.PHOTO_ID, Contacts.PHOTO_ID);
+        sSpeedDialProjectionMap.put(Data.CONTACT_ID, Data.CONTACT_ID);
+        //Code added for speed dial support ends
+
         sCountProjectionMap = new HashMap<String, String>();
         sCountProjectionMap.put(BaseColumns._COUNT, "COUNT(*)");
 
@@ -2440,7 +2466,12 @@ public class ContactsProvider2 extends SQLiteContentProvider implements OnAccoun
                 id = insertStatusUpdate(values);
                 break;
             }
-
+            //Code added for speed dial support starts
+            case SPEED_DIAL: {
+                id = insertSpeedDial(uri, values);
+                break;
+            }
+            //Code added for speed dial support ends
             default:
                 mSyncToNetwork = true;
                 return mLegacyApiSupport.insert(uri, values);
@@ -3019,6 +3050,16 @@ public class ContactsProvider2 extends SQLiteContentProvider implements OnAccoun
         return id;
     }
 
+    //Code added for speed dial support starts
+    /**
+     * insertSpeedDial insert the values into the speed dial table
+     * @return 1 if successfully inserted 0 if not inserted
+     */
+    private long insertSpeedDial(Uri uri, ContentValues values) {
+        final long id = mDb.insert(Tables.SPEED_DIAL, null, values);
+        return id;
+    }
+    //Code added for speed dial support ends
     /**
      * Inserts a status update.
      */
@@ -3215,6 +3256,10 @@ public class ContactsProvider2 extends SQLiteContentProvider implements OnAccoun
                 readBooleanQueryParameter(uri, ContactsContract.CALLER_IS_SYNCADAPTER, false);
         final int match = sUriMatcher.match(uri);
         switch (match) {
+            //Code added for speed dial support starts
+            case SPEED_DIAL:
+                return mDb.delete(Tables.SPEED_DIAL, selection, selectionArgs);
+            //Code added for speed dial support ends
             case SYNCSTATE:
                 return mDbHelper.getSyncState().delete(mDb, selection, selectionArgs);
 
@@ -3458,6 +3503,11 @@ public class ContactsProvider2 extends SQLiteContentProvider implements OnAccoun
         final boolean callerIsSyncAdapter =
                 readBooleanQueryParameter(uri, ContactsContract.CALLER_IS_SYNCADAPTER, false);
         switch(match) {
+            //Code added for speed dial support starts
+            case SPEED_DIAL: {
+                return updateSpeedDial(uri,values,selection, selectionArgs);
+            }
+            //Code added for speed dial support ends
             case SYNCSTATE:
                 return mDbHelper.getSyncState().update(mDb, values,
                         appendAccountToSelection(uri, selection), selectionArgs);
@@ -3843,6 +3893,18 @@ public class ContactsProvider2 extends SQLiteContentProvider implements OnAccoun
         }
     }
 
+    //Code added for speed dial support starts
+    /**
+     * updates the speed dial table
+     */
+    private int updateSpeedDial(Uri uri, ContentValues values, String selection,
+            String[] selectionArgs) {
+        int count = 0;
+        count=mDb.update(Tables.SPEED_DIAL, values, selection, selectionArgs);
+        return count;
+    }
+    //Code added for speed dial support ends
+
     private int updateContactOptions(ContentValues values, String selection,
             String[] selectionArgs) {
         int count = 0;
@@ -4190,6 +4252,12 @@ public class ContactsProvider2 extends SQLiteContentProvider implements OnAccoun
         // write a new query() block to make sure it protects restricted data.
         final int match = sUriMatcher.match(uri);
         switch (match) {
+            //Code added for speed dial support starts
+            case SPEED_DIAL: {
+                setTablesAndProjectionMapForSpeedDial(qb, uri, projection);
+                break;
+            }
+            //Code added for speed dial support ends
             case SYNCSTATE:
                 return mDbHelper.getSyncState().query(db, projection, selection,  selectionArgs,
                         sortOrder);
@@ -5236,6 +5304,19 @@ public class ContactsProvider2 extends SQLiteContentProvider implements OnAccoun
         qb.setProjectionMap(sRawContactsEntityProjectionMap);
         appendAccountFromParameter(qb, uri);
     }
+    //Code added for speed dial support starts
+    /**
+     * setTablesAndProjectionMapForSpeedDial set the table and the projection for speed dial URI
+     */
+    private void setTablesAndProjectionMapForSpeedDial(SQLiteQueryBuilder qb, Uri uri,
+            String[] projection) {
+        StringBuilder sb = new StringBuilder();
+        sb.append(mDbHelper.getSpeedDialView());
+        qb.setTables(sb.toString());
+        qb.setProjectionMap(sSpeedDialProjectionMap);
+    }
+    //Code added for speed dial support ends
+
 
     private void setTablesAndProjectionMapForData(SQLiteQueryBuilder qb, Uri uri,
             String[] projection, boolean distinct) {
