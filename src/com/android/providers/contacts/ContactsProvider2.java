@@ -121,14 +121,17 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
+import java.util.GregorianCalendar;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.TimeZone;
 import java.util.concurrent.CountDownLatch;
 
 /**
@@ -404,8 +407,12 @@ public class ContactsProvider2 extends SQLiteContentProvider implements OnAccoun
     private SQLiteStatement mSetSuperPrimaryStatement;
     /** Precompiled sql statement for updating a contact display name */
     private SQLiteStatement mRawContactDisplayNameUpdate;
+    /** Precompiled sql statement for setting the last revision column of a raw contact. */
+    private SQLiteStatement mRawContactRevUpdate;
     /** Precompiled sql statement for updating an aggregated status update */
     private SQLiteStatement mLastStatusUpdate;
+    /** Date format of last revision column of a raw contact. */
+    private SimpleDateFormat mRevFormatter;
     private SQLiteStatement mNameLookupInsert;
     private SQLiteStatement mNameLookupDelete;
     private SQLiteStatement mStatusUpdateAutoTimestamp;
@@ -585,6 +592,9 @@ public class ContactsProvider2 extends SQLiteContentProvider implements OnAccoun
         sRawContactsProjectionMap.put(RawContacts.SOURCE_ID, RawContacts.SOURCE_ID);
         sRawContactsProjectionMap.put(RawContacts.VERSION, RawContacts.VERSION);
         sRawContactsProjectionMap.put(RawContacts.DIRTY, RawContacts.DIRTY);
+        // When LAST_REVISION added to ContactsContract.RawContacts, refer to that constant instead
+        sRawContactsProjectionMap.put(RawContactsColumns.LAST_REVISION,
+                RawContactsColumns.LAST_REVISION);
         sRawContactsProjectionMap.put(RawContacts.DELETED, RawContacts.DELETED);
         sRawContactsProjectionMap.put(RawContacts.DISPLAY_NAME_PRIMARY,
                 RawContacts.DISPLAY_NAME_PRIMARY);
@@ -674,8 +684,10 @@ public class ContactsProvider2 extends SQLiteContentProvider implements OnAccoun
         columns.put(RawContacts.ACCOUNT_NAME, RawContacts.ACCOUNT_NAME);
         columns.put(RawContacts.ACCOUNT_TYPE, RawContacts.ACCOUNT_TYPE);
         columns.put(RawContacts.SOURCE_ID, RawContacts.SOURCE_ID);
+        // When LAST_REVISION added to ContactsContract.RawContacts, refer to that constant instead
         columns.put(RawContacts.VERSION, RawContacts.VERSION);
         columns.put(RawContacts.DIRTY, RawContacts.DIRTY);
+        columns.put(RawContactsColumns.LAST_REVISION, RawContactsColumns.LAST_REVISION);
         columns.put(RawContacts.DELETED, RawContacts.DELETED);
         columns.put(RawContacts.IS_RESTRICTED, RawContacts.IS_RESTRICTED);
         columns.put(RawContacts.SYNC1, RawContacts.SYNC1);
@@ -1046,6 +1058,7 @@ public class ContactsProvider2 extends SQLiteContentProvider implements OnAccoun
 
             if (!callerIsSyncAdapter) {
                 setRawContactDirty(rawContactId);
+                setRawContactLastRevision(rawContactId);
             }
 
             return true;
@@ -1882,6 +1895,9 @@ public class ContactsProvider2 extends SQLiteContentProvider implements OnAccoun
 
         initForDefaultLocale();
 
+        mRevFormatter = new SimpleDateFormat("yyyyMMddHHmmss", Locale.US);
+        mRevFormatter.setTimeZone(TimeZone.getTimeZone("UTC"));
+
         mSetPrimaryStatement = mDb.compileStatement(
                 "UPDATE " + Tables.DATA +
                 " SET " + Data.IS_PRIMARY + "=(_id=?)" +
@@ -1912,6 +1928,8 @@ public class ContactsProvider2 extends SQLiteContentProvider implements OnAccoun
                         RawContacts.SORT_KEY_ALTERNATIVE + "=?" +
                 " WHERE " + RawContacts._ID + "=?");
 
+        mRawContactRevUpdate = mDb.compileStatement("UPDATE " + Tables.RAW_CONTACTS + " SET "
+                + RawContactsColumns.LAST_REVISION + "=?" + " WHERE " + RawContacts._ID + "=?");
         mLastStatusUpdate = mDb.compileStatement(
                 "UPDATE " + Tables.CONTACTS +
                 " SET " + ContactsColumns.LAST_STATUS_UPDATE_ID + "=" +
@@ -2612,6 +2630,7 @@ public class ContactsProvider2 extends SQLiteContentProvider implements OnAccoun
         id = rowHandler.insert(mDb, rawContactId, mValues);
         if (!callerIsSyncAdapter) {
             setRawContactDirty(rawContactId);
+            setRawContactLastRevision(rawContactId);
         }
         mUpdatedRawContacts.add(rawContactId);
         return id;
@@ -2952,6 +2971,7 @@ public class ContactsProvider2 extends SQLiteContentProvider implements OnAccoun
                 count += rowHandler.delete(mDb, c);
                 if (!callerIsSyncAdapter) {
                     setRawContactDirty(rawContactId);
+                    setRawContactLastRevision(rawContactId);
                 }
             }
         } finally {
@@ -5671,6 +5691,18 @@ public class ContactsProvider2 extends SQLiteContentProvider implements OnAccoun
     private void setRawContactDirty(long rawContactId) {
         mDirtyRawContacts.add(rawContactId);
     }
+
+    /**
+     * Sets the {@link RawContactsColumns#LAST_REVISION} for the specified raw contact.
+     */
+    private void setRawContactLastRevision(long rawContactId) {
+        Calendar cal = new GregorianCalendar(TimeZone.getTimeZone("UTC"));
+        String rev = mRevFormatter.format(cal.getTime());
+
+        mRawContactRevUpdate.bindString(1, rev);
+        mRawContactRevUpdate.bindLong(2, rawContactId);
+        mRawContactRevUpdate.execute();
+     }
 
     /*
      * Sets the given dataId record in the "data" table to primary, and resets all data records of

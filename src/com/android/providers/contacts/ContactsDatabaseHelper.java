@@ -85,7 +85,7 @@ import java.util.Locale;
      *   400-499 Honeycomb
      * </pre>
      */
-    static final int DATABASE_VERSION = 353;
+    static final int DATABASE_VERSION = 354;
 
     private static final String DATABASE_NAME = "contacts2.db";
     private static final String DATABASE_PRESENCE = "presence_db";
@@ -283,7 +283,10 @@ import java.util.Locale;
         public static final String DISPLAY_NAME_SOURCE = RawContacts.DISPLAY_NAME_SOURCE;
         public static final String AGGREGATION_NEEDED = "aggregation_needed";
         public static final String CONTACT_IN_VISIBLE_GROUP = "contact_in_visible_group";
-
+        // When LAST_REVISION added to ContactsContract.RawContacts, refer to that constant instead
+        public static final String LAST_REVISION = "rev";
+        public static final String CONCRETE_LAST_REVISION =
+                Tables.RAW_CONTACTS + "." + LAST_REVISION;
         public static final String CONCRETE_DISPLAY_NAME =
                 Tables.RAW_CONTACTS + "." + DISPLAY_NAME;
         public static final String CONCRETE_CONTACT_ID =
@@ -735,7 +738,8 @@ import java.util.Locale;
                 RawContacts.SYNC1 + " TEXT, " +
                 RawContacts.SYNC2 + " TEXT, " +
                 RawContacts.SYNC3 + " TEXT, " +
-                RawContacts.SYNC4 + " TEXT " +
+                RawContacts.SYNC4 + " TEXT, " +
+                RawContactsColumns.LAST_REVISION + " TEXT " +
         ");");
 
         db.execSQL("CREATE INDEX raw_contacts_contact_id_index ON " + Tables.RAW_CONTACTS + " (" +
@@ -1145,6 +1149,8 @@ import java.util.Locale;
                 + RawContactsColumns.CONCRETE_NAME_VERIFIED + " AS " + RawContacts.NAME_VERIFIED + ","
                 + RawContactsColumns.CONCRETE_VERSION + " AS " + RawContacts.VERSION + ","
                 + RawContactsColumns.CONCRETE_DIRTY + " AS " + RawContacts.DIRTY + ","
+                + RawContactsColumns.CONCRETE_LAST_REVISION + " AS "
+                + RawContactsColumns.LAST_REVISION + ","
                 + RawContactsColumns.CONCRETE_SYNC1 + " AS " + RawContacts.SYNC1 + ","
                 + RawContactsColumns.CONCRETE_SYNC2 + " AS " + RawContacts.SYNC2 + ","
                 + RawContactsColumns.CONCRETE_SYNC3 + " AS " + RawContacts.SYNC3 + ","
@@ -1308,6 +1314,8 @@ import java.util.Locale;
                 + RawContactsColumns.CONCRETE_SOURCE_ID + " AS " + RawContacts.SOURCE_ID + ","
                 + RawContactsColumns.CONCRETE_VERSION + " AS " + RawContacts.VERSION + ","
                 + RawContactsColumns.CONCRETE_DIRTY + " AS " + RawContacts.DIRTY + ","
+                + RawContactsColumns.CONCRETE_LAST_REVISION + " AS "
+                + RawContactsColumns.LAST_REVISION + ","
                 + RawContactsColumns.CONCRETE_DELETED + " AS " + RawContacts.DELETED + ","
                 + RawContactsColumns.CONCRETE_NAME_VERIFIED + " AS " + RawContacts.NAME_VERIFIED + ","
                 + PackagesColumns.PACKAGE + " AS " + Data.RES_PACKAGE + ","
@@ -1526,6 +1534,12 @@ import java.util.Locale;
             oldVersion = 353;
         }
 
+        if (oldVersion == 353) {
+            upgradeToVersion354(db);
+            upgradeViewsAndTriggers = true;
+            oldVersion = 354;
+        }
+
         if (upgradeViewsAndTriggers) {
             createContactsViews(db);
             createGroupsView(db);
@@ -1703,6 +1717,13 @@ import java.util.Locale;
                 RawContactsColumns.CONTACT_IN_VISIBLE_GROUP + "," +
                 RawContacts.SORT_KEY_ALTERNATIVE +
         ");");
+    }
+
+    private void upgradeToVersion354(SQLiteDatabase db) {
+        // Adding REV column
+        db.execSQL(
+                "ALTER TABLE " + Tables.RAW_CONTACTS +
+                " ADD COLUMN " + RawContactsColumns.LAST_REVISION + " TEXT;");
     }
 
     private interface StructName205Query {

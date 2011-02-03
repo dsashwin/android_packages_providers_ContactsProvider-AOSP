@@ -18,6 +18,7 @@ package com.android.providers.contacts;
 
 import com.android.internal.util.ArrayUtils;
 import com.android.providers.contacts.ContactsDatabaseHelper.PresenceColumns;
+import com.android.providers.contacts.ContactsDatabaseHelper.RawContactsColumns;
 import com.google.android.collect.Lists;
 
 import android.accounts.Account;
@@ -81,6 +82,7 @@ public class ContactsProvider2Test extends BaseContactsProvider2Test {
 
     private static final Account ACCOUNT_1 = new Account("account_name_1", "account_type_1");
     private static final Account ACCOUNT_2 = new Account("account_name_2", "account_type_2");
+    private static final String TEST_REV_DATA = "20101223101213";
 
     public void testRawContactsInsert() {
         ContentValues values = new ContentValues();
@@ -100,6 +102,8 @@ public class ContactsProvider2Test extends BaseContactsProvider2Test {
         values.put(RawContacts.SYNC2, "f");
         values.put(RawContacts.SYNC3, "g");
         values.put(RawContacts.SYNC4, "h");
+        //When LAST_REVISION added to ContactsContract.RawContacts, refer to that constant instead
+        values.put(RawContactsColumns.LAST_REVISION, TEST_REV_DATA);
 
         Uri rowUri = mResolver.insert(RawContacts.CONTENT_URI, values);
         long rawContactId = ContentUris.parseId(rowUri);
@@ -127,6 +131,7 @@ public class ContactsProvider2Test extends BaseContactsProvider2Test {
         Uri rawContactUri = ContentUris.withAppendedId(RawContacts.CONTENT_URI, rawContactId);
         Uri rawContactDataUri =
                 Uri.withAppendedPath(rawContactUri, RawContacts.Data.CONTENT_DIRECTORY);
+        assertREV(rawContactUri);
         assertSelection(rawContactDataUri, values, Data._ID, dataId);
 
         // Access the same data through the directory under Contacts
@@ -2164,6 +2169,20 @@ public class ContactsProvider2Test extends BaseContactsProvider2Test {
         assertStoredValue(rawContactUri1, RawContacts.STARRED, "1");
         assertStoredValue(rawContactUri2, RawContacts.STARRED, "1");
         assertStoredValue(contactUri, Contacts.STARRED, "1");
+    }
+
+    public void testUpdateRawContactSetRev() {
+        long rawContactId1 = createRawContactWithName();
+        Uri rawContactUri1 = ContentUris.withAppendedId(RawContacts.CONTENT_URI, rawContactId1);
+
+        ContentValues values = new ContentValues();
+        // When LAST_REVISION added to ContactsContract.RawContacts, refer to that constant instead
+        values.put(RawContactsColumns.LAST_REVISION, TEST_REV_DATA);
+
+        mResolver.update(rawContactUri1, values, null, null);
+
+        // When LAST_REVISION added to ContactsContract.RawContacts, refer to that constant instead
+        assertStoredValue(rawContactUri1, RawContactsColumns.LAST_REVISION, TEST_REV_DATA);
     }
 
     public void testLiveFolders() {

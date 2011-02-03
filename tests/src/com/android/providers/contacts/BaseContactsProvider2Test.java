@@ -18,6 +18,8 @@ package com.android.providers.contacts;
 
 import static com.android.providers.contacts.ContactsActor.PACKAGE_GREY;
 
+import com.android.providers.contacts.ContactsDatabaseHelper.RawContactsColumns;
+
 import android.accounts.Account;
 import android.content.ContentProvider;
 import android.content.ContentResolver;
@@ -52,13 +54,17 @@ import android.util.Log;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
+import java.util.Date;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 import java.util.Map.Entry;
+
 
 /**
  * A common superclass for {@link ContactsProvider2}-related tests.
@@ -710,6 +716,37 @@ public abstract class BaseContactsProvider2Test extends AndroidTestCase {
         } finally {
             c.close();
         }
+    }
+
+    /**
+     *  assert contain REV column
+     *
+     *  @param Uri need to be assert contain REV column
+     */
+    protected void assertREV(Uri uri) {
+        String rev = getRev(uri);
+        SimpleDateFormat curFormater = new SimpleDateFormat("yyyyMMddHHmmss");
+        Date date = null;
+
+        try {
+            date = curFormater.parse(rev);
+            assertNotNull(date);
+        } catch(ParseException e) {
+            fail("Could not parse revision");
+        }
+    }
+
+    private String getRev(Uri uri) {
+        String[] projection = new String[] {RawContactsColumns.LAST_REVISION};
+        Cursor c = mResolver.query(uri, projection, null, null, null);
+        String result = null;
+        try {
+            assertTrue(c.moveToFirst());
+            result = c.getString(c.getColumnIndex(RawContactsColumns.LAST_REVISION));
+        } finally {
+            c.close();
+        }
+        return result;
     }
 
     /**
