@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAA+3//5ug\u003d",
+        "filename": "src/com/android/providers/contacts/ContactsProvider2.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1003473
+      },
+      "writtenOn": "2011-02-07T18:59:20Z",
+      "side": 1,
+      "message": "Why only do this when !callerIsSyncAdapter?",
+      "revId": "285b7b25400c8a092864d34b19fe1aa93517df01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA+3//5uc\u003d",
+        "filename": "src/com/android/providers/contacts/ContactsProvider2.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1932,
+      "author": {
+        "id": 1003473
+      },
+      "writtenOn": "2011-02-07T18:59:20Z",
+      "side": 1,
+      "message": "Could you please format SQL like the other surrounding initializations for consistency?\n\nAlso, as we have a new style for dealing with compiled statements in Honeycomb. Here\u0027s an example:\n\n    public void setIsPrimary(long rawContactId, long dataId, long mimeTypeId) {\n        if (mSetPrimaryStatement \u003d\u003d null) {\n            mSetPrimaryStatement \u003d getWritableDatabase().compileStatement(\n                    \"UPDATE \" + Tables.DATA +\n                    \" SET \" + Data.IS_PRIMARY + \"\u003d(_id\u003d?)\" +\n                    \" WHERE \" + DataColumns.MIMETYPE_ID + \"\u003d?\" +\n                    \"   AND \" + Data.RAW_CONTACT_ID + \"\u003d?\");\n        }\n        mSetPrimaryStatement.bindLong(1, dataId);\n        mSetPrimaryStatement.bindLong(2, mimeTypeId);\n        mSetPrimaryStatement.bindLong(3, rawContactId);\n        mSetPrimaryStatement.execute();\n    }\n\n\nIn honeycomb we also have a method that clears all compiled statements out when it needs to reopen the database.  This will need to be done directly in master as we don\u0027t have any analogous method in AOSP.\n\nPerhaps we could do it this way to make it easier to merge into the master branch.\n\nAlso so please see my comment below regarding the setRawContactLastRevision method itself.",
+      "revId": "285b7b25400c8a092864d34b19fe1aa93517df01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA+3//5uY\u003d",
+        "filename": "src/com/android/providers/contacts/ContactsProvider2.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2633,
+      "author": {
+        "id": 1003473
+      },
+      "writtenOn": "2011-02-07T18:59:20Z",
+      "side": 1,
+      "message": "Why only do this when !callerIsSyncAdapter?  Also, if this value is provided in the \"values\" it should probably not be overridden.",
+      "revId": "285b7b25400c8a092864d34b19fe1aa93517df01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA+3//5uU\u003d",
+        "filename": "src/com/android/providers/contacts/ContactsProvider2.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2974,
+      "author": {
+        "id": 1003473
+      },
+      "writtenOn": "2011-02-07T18:59:20Z",
+      "side": 1,
+      "message": "What\u0027s the point of setting the date here?  The deleted contact will no longer be interesting to anyone except sync adapters anyway.",
+      "revId": "285b7b25400c8a092864d34b19fe1aa93517df01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA+3//5uE\u003d",
+        "filename": "src/com/android/providers/contacts/ContactsProvider2.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 5698,
+      "author": {
+        "id": 1003473
+      },
+      "writtenOn": "2011-02-07T18:59:20Z",
+      "side": 1,
+      "message": "Can we move this method to ContactsDatabaseHelper?  In Honeycomb we reorganized code to move most (or all) of these database utility methods there.",
+      "revId": "285b7b25400c8a092864d34b19fe1aa93517df01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA+3//5uo\u003d",
+        "filename": "src/com/android/providers/contacts/ContactsProvider2.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 5699,
+      "author": {
+        "id": 1003473
+      },
+      "writtenOn": "2011-02-07T18:59:20Z",
+      "side": 1,
+      "message": "Allocating a new calendar object every time seems wasteful.",
+      "revId": "285b7b25400c8a092864d34b19fe1aa93517df01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA+3//5uQ\u003d",
+        "filename": "src/com/android/providers/contacts/ContactsProvider2.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 5700,
+      "author": {
+        "id": 1003473
+      },
+      "writtenOn": "2011-02-07T18:59:20Z",
+      "side": 1,
+      "message": "How is this different from ...format(new Date())?",
+      "revId": "285b7b25400c8a092864d34b19fe1aa93517df01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA+3//5uM\u003d",
+        "filename": "src/com/android/providers/contacts/ContactsProvider2.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 5702,
+      "author": {
+        "id": 1003473
+      },
+      "writtenOn": "2011-02-07T18:59:20Z",
+      "side": 1,
+      "message": "Please see my earlier comment about not using compiled statements.",
+      "revId": "285b7b25400c8a092864d34b19fe1aa93517df01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
