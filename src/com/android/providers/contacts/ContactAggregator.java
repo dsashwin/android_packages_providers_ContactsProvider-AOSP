@@ -592,6 +592,10 @@ public class ContactAggregator {
             mContactUpdate.execute();
             mDbHelper.updateContactVisible(contactId);
             updateAggregatedPresence(contactId);
+            // Make sure the raw contact does not contribute to the current contact
+            if (currentContactId != 0) {
+                updateAggregateData(currentContactId);
+            }
         }
 
         if (contactIdToSplit != -1) {
