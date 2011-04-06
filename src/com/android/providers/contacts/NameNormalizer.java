@@ -48,7 +48,11 @@ public class NameNormalizer {
      */
     public static String normalize(String name) {
         CollationKey key = sCompressingCollator.getCollationKey(lettersAndDigitsOnly(name));
-        return Hex.encodeHex(key.toByteArray(), true);
+        if(key != null) {
+            return Hex.encodeHex(key.toByteArray(), true);
+        } else {
+            return null;
+        }
     }
 
     /**
