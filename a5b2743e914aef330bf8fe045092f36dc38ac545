@@ -1,0 +1,8 @@
+Change-Id: Ia5b2743e914aef330bf8fe045092f36dc38ac545
+Code-Review+2: Jean-Baptiste Queru <jbq@google.com>
+Verified+1: Jean-Baptiste Queru <jbq@google.com>
+Submitted-by: Jean-Baptiste Queru <jbq@google.com>
+Submitted-at: Wed, 18 Mar 2009 14:00:00 -0700
+Reviewed-on: https://review.source.android.com/9200
+Project: platform/packages/providers/ContactsProvider
+Branch: refs/heads/master
