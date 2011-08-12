@@ -170,30 +170,26 @@ public abstract class NameLookupBuilder {
     }
 
     /**
-     * Inserts Korean lead consonants records of name for the given structured name.
+     * Inserts name lookup records for the given Korean structured name.
+     *
+     * Create a key for each sub string that begins from any position of
+     * the name and ends to the end of it. The key is converted from its
+     * related sub string, Korean character will change to its lead consonant,
+     * other characters will not change.
      */
     private void appendKoreanNameConsonantsLookup(IndexBuilder builder, String name) {
-        int position = 0;
-        int consonantLength = 0;
+        int position = name.length();
         int character;
 
-        final int stringLength = name.length();
         mStringBuilder.setLength(0);
         do {
-            character = name.codePointAt(position++);
+            character = name.codePointAt(--position);
             if ((character == 0x20) || (character == 0x2c) || (character == 0x2E)) {
                 // Skip spaces, commas and periods.
                 continue;
             }
-            // Exclude characters that are not in Korean leading consonants area
-            // and Korean characters area.
-            if ((character < 0x1100) || (character > 0x1112 && character < 0x3131) ||
-                    (character > 0x314E && character < 0xAC00) ||
-                    (character > 0xD7A3)) {
-                break;
-            }
             // Decompose and take a only lead-consonant for composed Korean characters.
-            if (character >= 0xAC00) {
+            if (character >= 0xAC00 && character <= 0xD7A3) {
                 // Lead consonant = "Lead consonant base" +
                 //      (character - "Korean Character base") /
                 //          ("Lead consonant count" * "middle Vowel count")
@@ -201,25 +197,18 @@ public abstract class NameLookupBuilder {
             } else if (character >= 0x3131) {
                 // Hangul Compatibility Jamo area 0x3131 ~ 0x314E :
                 // Convert to Hangul Jamo area 0x1100 ~ 0x1112
-                if (character - 0x3131 >= KOREAN_JAUM_CONVERT_MAP.length) {
-                    // This is not lead-consonant
-                    break;
-                }
-                character = KOREAN_JAUM_CONVERT_MAP[character - 0x3131];
-                if (character == 0) {
-                    // This is not lead-consonant
-                    break;
+                if (character - 0x3131 < KOREAN_JAUM_CONVERT_MAP.length) {
+                    int consonant = KOREAN_JAUM_CONVERT_MAP[character - 0x3131];
+                    if (consonant != 0) {
+                        // This is a Hangul Compatibility Jamo character
+                        // Replace it with the related lead-consonant
+                        character = consonant;
+                    }
                 }
             }
-            mStringBuilder.appendCodePoint(character);
-            consonantLength++;
-        } while (position < stringLength);
-
-        // At least, insert consonants when Korean characters are two or more.
-        // Only one character cases are covered by NAME_COLLATION_KEY
-        if (consonantLength > 1) {
+            mStringBuilder.insert(0, Character.toChars(character));
             builder.appendName(mStringBuilder.toString());
-        }
+        } while (position > 0);
     }
 
     protected String normalizeName(String name) {
