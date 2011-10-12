@@ -166,7 +166,99 @@ public abstract class NameLookupBuilder {
                 appendKoreanNameConsonantsLookup(builder, name.givenNames);
             }
             appendKoreanNameConsonantsLookup(builder, fullName);
+        } else if (isThaiNameNeedToAppendLookup(fullName)) {
+            appendThaiNamesLookup(builder, fullName);
         }
+    }
+
+    /**
+     * Insert additional name lookup records for the given structured Thai name
+     */
+    private void appendThaiNamesLookup(IndexBuilder builder, String name) {
+        String[] names = new String[NameSplitter.MAX_TOKENS];
+        int tokenCount = mSplitter.tokenize(names, name);
+        if (tokenCount == 0) {
+            return;
+        }
+
+        StringBuilder stringBuilder = new StringBuilder();
+        for (int i = 0; i < tokenCount; i++) {
+            stringBuilder.setLength(0);
+            for (int j = i; j < tokenCount; j++) {
+                stringBuilder.append(names[j]);
+                appendThaiNameLookup(builder, stringBuilder.toString());
+            }
+        }
+    }
+
+    /**
+     * Insert additional collation keys to name_lookup table for a Thai name.
+     *
+     * If a Thai name contains a leading vowel which is followed with a consonant,
+     * the default result of getCollationKey(name) will convert the order of
+     * the vowel and consonant.
+     * For example: v stands for vowel, c stands for consonant.
+     * If a Thai name is composed as "vcvvcc", then it's result of getCollationKey(thainame)
+     * follows the order of "cvvcvc".
+     * This causes inputting a leading "v" cannot search the name "vcvvcc", but inputting
+     * the followed "c" can do.
+     * In "insertThaiNameLookup" additional collation keys will be added for a Thai name
+     * and the original way of insert Thai name lookup will still be kept. The method's
+     * algorithm is as below:
+     * Thai name "cvvcvc" will be splitted to several string parts as below:
+     * "c": collation key order is "c";
+     * "cvvc": collation key order is "vcvc";
+     * "cvvcvc": collation key order is "vcvvcc";
+     * These string parts' collation keys will be added to name_lookup table for searching
+     * the Thai name.
+     */
+    private void appendThaiNameLookup(IndexBuilder builder, String name) {
+        int character;
+
+        mStringBuilder.setLength(0);
+        for (int position = 1; position < name.length(); position++) {
+            character = name.codePointAt(position - 1);
+            // Verify whether the character is a space, comma or period.
+            if (character == 0x20 || (character == 0x2c) || (character == 0x2E)) {
+                // Skip spaces, commas and periods.
+                continue;
+            }
+
+            // verify whether the character is Thai vowels.
+            // Thai vowel is between 0x0e40 and 0x0e44 inclusive.
+            if (character < 0x0e40 || character > 0x0e44) {
+                mStringBuilder.appendCodePoint(character);
+                continue;
+            } else {
+                int nextCharacter = name.codePointAt(position);
+                // Thai consonant is between 0x0e01 and 0x0e2e inclusive.
+                if (nextCharacter >= 0x0e01 && nextCharacter <= 0x0e2e) {
+                    mStringBuilder.appendCodePoint(character);
+                    builder.appendName(mStringBuilder.toString());
+                }
+            }
+        }
+    }
+
+    /**
+     * Check whether the inputting name is a Thai name needs to append name
+     * lookup keys. The Thai name which need to append keys should contains
+     * vowel followed by a consonant.
+     */
+    private boolean isThaiNameNeedToAppendLookup(String name) {
+        int length = name.length();
+        for (int offset = 1; offset < length; offset++) {
+            int codePoint = name.codePointAt(offset - 1);
+            // Verify whether the current character is a vowel
+            if (codePoint >= 0x0e40 && codePoint <= 0x0e44) {
+                int nextCodePoint = name.codePointAt(offset);
+                // Verify whether the vowel's following character is a consonant.
+                if (nextCodePoint >= 0x0e01 && nextCodePoint <= 0x0e2e) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     /**
