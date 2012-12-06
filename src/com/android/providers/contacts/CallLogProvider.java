@@ -57,11 +57,14 @@ public class CallLogProvider extends ContentProvider {
 
     private static final int CALLS_FILTER = 3;
 
+    private static final int CALLS_GROUP_BY_NUMBER = 4;
+
     private static final UriMatcher sURIMatcher = new UriMatcher(UriMatcher.NO_MATCH);
     static {
         sURIMatcher.addURI(CallLog.AUTHORITY, "calls", CALLS);
         sURIMatcher.addURI(CallLog.AUTHORITY, "calls/#", CALLS_ID);
         sURIMatcher.addURI(CallLog.AUTHORITY, "calls/filter/*", CALLS_FILTER);
+        sURIMatcher.addURI(CallLog.AUTHORITY, "calls/group_by_number", CALLS_GROUP_BY_NUMBER);
     }
 
     private static final HashMap<String, String> sCallsProjectionMap;
@@ -72,6 +75,7 @@ public class CallLogProvider extends ContentProvider {
         sCallsProjectionMap.put(Calls._ID, Calls._ID);
         sCallsProjectionMap.put(Calls.NUMBER, Calls.NUMBER);
         sCallsProjectionMap.put(Calls.NUMBER_PRESENTATION, Calls.NUMBER_PRESENTATION);
+        sCallsProjectionMap.put(Calls.SIM_ID, Calls.SIM_ID);
         sCallsProjectionMap.put(Calls.DATE, Calls.DATE);
         sCallsProjectionMap.put(Calls.DURATION, Calls.DURATION);
         sCallsProjectionMap.put(Calls.TYPE, Calls.TYPE);
@@ -128,15 +132,16 @@ public class CallLogProvider extends ContentProvider {
     @Override
     public Cursor query(Uri uri, String[] projection, String selection, String[] selectionArgs,
             String sortOrder) {
-        final SQLiteQueryBuilder qb = new SQLiteQueryBuilder();
+        SQLiteQueryBuilder qb = new SQLiteQueryBuilder();
+        String groupBy = null;
         qb.setTables(Tables.CALLS);
         qb.setProjectionMap(sCallsProjectionMap);
         qb.setStrict(true);
 
-        final SelectionBuilder selectionBuilder = new SelectionBuilder(selection);
+        SelectionBuilder selectionBuilder = new SelectionBuilder(selection);
         checkVoicemailPermissionAndAddRestriction(uri, selectionBuilder);
 
-        final int match = sURIMatcher.match(uri);
+        int match = sURIMatcher.match(uri);
         switch (match) {
             case CALLS:
                 break;
@@ -160,6 +165,13 @@ public class CallLogProvider extends ContentProvider {
                 }
                 break;
             }
+            case CALLS_GROUP_BY_NUMBER: {
+                qb.setTables("calls");
+                qb.setProjectionMap(sCallsProjectionMap);
+                // Prevent returning the same number row
+                groupBy = "number";
+                break;
+            }
 
             default:
                 throw new IllegalArgumentException("Unknown URL " + uri);
@@ -173,7 +185,7 @@ public class CallLogProvider extends ContentProvider {
         }
 
         final SQLiteDatabase db = mDbHelper.getReadableDatabase();
-        final Cursor c = qb.query(db, projection, selectionBuilder.build(), selectionArgs, null,
+        final Cursor c = qb.query(db, projection, selectionBuilder.build(), selectionArgs,groupBy ,
                 null, sortOrder, limitClause);
         if (c != null) {
             c.setNotificationUri(getContext().getContentResolver(), CallLog.CONTENT_URI);
@@ -215,6 +227,8 @@ public class CallLogProvider extends ContentProvider {
             case CALLS_ID:
                 return Calls.CONTENT_ITEM_TYPE;
             case CALLS_FILTER:
+                return Calls.CONTENT_TYPE;
+            case CALLS_GROUP_BY_NUMBER:
                 return Calls.CONTENT_TYPE;
             default:
                 throw new IllegalArgumentException("Unknown URI: " + uri);

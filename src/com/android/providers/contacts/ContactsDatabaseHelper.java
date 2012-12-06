@@ -1280,6 +1280,7 @@ public class ContactsDatabaseHelper extends SQLiteOpenHelper {
                 Calls.CACHED_NAME + " TEXT," +
                 Calls.CACHED_NUMBER_TYPE + " INTEGER," +
                 Calls.CACHED_NUMBER_LABEL + " TEXT," +
+                Calls.SIM_ID + " INTEGER DEFAULT 0," +
                 Calls.COUNTRY_ISO + " TEXT," +
                 Calls.VOICEMAIL_URI + " TEXT," +
                 Calls.IS_READ + " INTEGER," +
