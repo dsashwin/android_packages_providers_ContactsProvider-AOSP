@@ -1,0 +1,8 @@
+Code-Review+1: Elliott Hughes <enh@google.com>
+Verified+1: Deckard Autoverifier <deckard@android.com>
+Code-Review+2: Jay Shrauner <shrauner@google.com>
+Submitted-by: Jay Shrauner <shrauner@google.com>
+Submitted-at: Tue, 02 Jul 2013 17:01:58 +0000
+Reviewed-on: https://android-review.googlesource.com/52752
+Project: platform/packages/providers/ContactsProvider
+Branch: refs/heads/master
