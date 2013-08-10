@@ -917,6 +917,11 @@ public class ContactsDatabaseHelper extends SQLiteOpenHelper {
                 + " BEGIN "
                 + replaceAggregatePresenceSql
                 + " END");
+
+        if (mDatabaseOptimizationEnabled) {
+          // This will create a sqlite_stat1 table that is used for query optimization
+          db.execSQL("ANALYZE;");
+        }
     }
 
     @Override
@@ -1293,7 +1298,6 @@ public class ContactsDatabaseHelper extends SQLiteOpenHelper {
                 DataUsageStatColumns.USAGE_TYPE_INT +
         ");");
 
-        // When adding new tables, be sure to also add size-estimates in updateSqliteStats
         createContactsViews(db);
         createGroupsView(db);
         createContactsTriggers(db);
@@ -1310,8 +1314,6 @@ public class ContactsDatabaseHelper extends SQLiteOpenHelper {
         if (mDatabaseOptimizationEnabled) {
             // This will create a sqlite_stat1 table that is used for query optimization
             db.execSQL("ANALYZE;");
-
-            updateSqliteStats(db);
         }
 
         ContentResolver.requestSync(null /* all accounts */,
@@ -1354,7 +1356,7 @@ public class ContactsDatabaseHelper extends SQLiteOpenHelper {
                     + SearchIndexColumns.TOKENS + " TEXT"
                 + ")");
         if (rebuildSqliteStats) {
-            updateSqliteStats(db);
+            db.execSQL("ANALYZE;");
         }
     }
 
@@ -1515,7 +1517,7 @@ public class ContactsDatabaseHelper extends SQLiteOpenHelper {
         ");");
 
         if (rebuildSqliteStats) {
-            updateSqliteStats(db);
+            db.execSQL("ANALYZE;");
         }
     }
 
@@ -1959,8 +1961,6 @@ public class ContactsDatabaseHelper extends SQLiteOpenHelper {
                     + Tables.MIMETYPES + " ("
                             + MimetypesColumns.MIMETYPE + ","
                             + MimetypesColumns._ID + ");");
-            updateIndexStats(db, Tables.MIMETYPES,
-                    "mimetypes_mimetype_index", "50 1 1");
 
             upgradeViewsAndTriggers = true;
             oldVersion++;
@@ -2429,7 +2429,7 @@ public class ContactsDatabaseHelper extends SQLiteOpenHelper {
         }
 
         if (rebuildSqliteStats) {
-            updateSqliteStats(db);
+            db.execSQL("ANALYZE;");
         }
 
         if (oldVersion != newVersion) {
@@ -2448,9 +2448,6 @@ public class ContactsDatabaseHelper extends SQLiteOpenHelper {
                 PhoneLookupColumns.RAW_CONTACT_ID + "," +
                 PhoneLookupColumns.DATA_ID +
         ");");
-
-        updateIndexStats(db, Tables.PHONE_LOOKUP,
-                "phone_lookup_min_match_index", "10000 2 2 1");
 
         SQLiteStatement update = db.compileStatement(
                 "UPDATE " + Tables.PHONE_LOOKUP +
@@ -3861,185 +3858,6 @@ public class ContactsDatabaseHelper extends SQLiteOpenHelper {
         sb.append("))OR((");
         sb.append(column1).append(") IS NULL AND (").append(column2).append(") IS NULL))");
         return sb;
-    }
-
-    /**
-     * Adds index stats into the SQLite database to force it to always use the lookup indexes.
-     *
-     * Note if you drop a table or an index, the corresponding row will be removed from this table.
-     * Make sure to call this method after such operations.
-     */
-    private void updateSqliteStats(SQLiteDatabase db) {
-        if (!mDatabaseOptimizationEnabled) {
-            return; // We don't use sqlite_stat1 during tests.
-        }
-
-        // Specific stats strings are based on an actual large database after running ANALYZE
-        // Important here are relative sizes. Raw-Contacts is slightly bigger than Contacts
-        // Warning: Missing tables in here will make SQLite assume to contain 1000000 rows,
-        // which can lead to catastrophic query plans for small tables
-
-        // What these numbers mean is described in this file.
-        // http://www.sqlite.org/cgi/src/finfo?name=src/analyze.c
-
-        // Excerpt:
-        /*
-        ** Format of sqlite_stat1:
-        **
-        ** There is normally one row per index, with the index identified by the
-        ** name in the idx column.  The tbl column is the name of the table to
-        ** which the index belongs.  In each such row, the stat column will be
-        ** a string consisting of a list of integers.  The first integer in this
-        ** list is the number of rows in the index and in the table.  The second
-        ** integer is the average number of rows in the index that have the same
-        ** value in the first column of the index.  The third integer is the average
-        ** number of rows in the index that have the same value for the first two
-        ** columns.  The N-th integer (for N>1) is the average number of rows in
-        ** the index which have the same value for the first N-1 columns.  For
-        ** a K-column index, there will be K+1 integers in the stat column.  If
-        ** the index is unique, then the last integer will be 1.
-        **
-        ** The list of integers in the stat column can optionally be followed
-        ** by the keyword "unordered".  The "unordered" keyword, if it is present,
-        ** must be separated from the last integer by a single space.  If the
-        ** "unordered" keyword is present, then the query planner assumes that
-        ** the index is unordered and will not use the index for a range query.
-        **
-        ** If the sqlite_stat1.idx column is NULL, then the sqlite_stat1.stat
-        ** column contains a single integer which is the (estimated) number of
-        ** rows in the table identified by sqlite_stat1.tbl.
-        */
-
-        try {
-            db.execSQL("DELETE FROM sqlite_stat1");
-            updateIndexStats(db, Tables.CONTACTS,
-                    "contacts_has_phone_index", "9000 500");
-            updateIndexStats(db, Tables.CONTACTS,
-                    "contacts_name_raw_contact_id_index", "9000 1");
-
-            updateIndexStats(db, Tables.RAW_CONTACTS,
-                    "raw_contacts_contact_id_index", "10000 2");
-            updateIndexStats(db, Tables.RAW_CONTACTS,
-                    "raw_contact_sort_key2_index", "10000 2");
-            updateIndexStats(db, Tables.RAW_CONTACTS,
-                    "raw_contact_sort_key1_index", "10000 2");
-            updateIndexStats(db, Tables.RAW_CONTACTS,
-                    "raw_contacts_source_id_account_id_index", "10000 1 1 1 1");
-
-            updateIndexStats(db, Tables.NAME_LOOKUP,
-                    "name_lookup_raw_contact_id_index", "35000 4");
-            updateIndexStats(db, Tables.NAME_LOOKUP,
-                    "name_lookup_index", "35000 2 2 2 1");
-            updateIndexStats(db, Tables.NAME_LOOKUP,
-                    "sqlite_autoindex_name_lookup_1", "35000 3 2 1");
-
-            updateIndexStats(db, Tables.PHONE_LOOKUP,
-                    "phone_lookup_index", "3500 3 2 1");
-            updateIndexStats(db, Tables.PHONE_LOOKUP,
-                    "phone_lookup_min_match_index", "3500 3 2 2");
-            updateIndexStats(db, Tables.PHONE_LOOKUP,
-                    "phone_lookup_data_id_min_match_index", "3500 2 2");
-
-            updateIndexStats(db, Tables.DATA,
-                    "data_mimetype_data1_index", "60000 5000 2");
-            updateIndexStats(db, Tables.DATA,
-                    "data_raw_contact_id", "60000 10");
-
-            updateIndexStats(db, Tables.GROUPS,
-                    "groups_source_id_account_id_index", "50 2 2 1 1");
-
-            updateIndexStats(db, Tables.NICKNAME_LOOKUP,
-                    "nickname_lookup_index", "500 2 1");
-
-            updateIndexStats(db, Tables.CALLS,
-                    null, "250");
-
-            updateIndexStats(db, Tables.STATUS_UPDATES,
-                    null, "100");
-
-            updateIndexStats(db, Tables.STREAM_ITEMS,
-                    null, "500");
-            updateIndexStats(db, Tables.STREAM_ITEM_PHOTOS,
-                    null, "50");
-
-            updateIndexStats(db, Tables.VOICEMAIL_STATUS,
-                    null, "5");
-
-            updateIndexStats(db, Tables.ACCOUNTS,
-                    null, "3");
-
-            updateIndexStats(db, Tables.VISIBLE_CONTACTS,
-                    null, "2000");
-
-            updateIndexStats(db, Tables.PHOTO_FILES,
-                    null, "50");
-
-            updateIndexStats(db, Tables.DEFAULT_DIRECTORY,
-                    null, "1500");
-
-            updateIndexStats(db, Tables.MIMETYPES,
-                    "mime_type", "18 1");
-
-            updateIndexStats(db, Tables.DATA_USAGE_STAT,
-                    "data_usage_stat_index", "20 2 1");
-
-            // Tiny tables
-            updateIndexStats(db, Tables.AGGREGATION_EXCEPTIONS,
-                    null, "10");
-            updateIndexStats(db, Tables.SETTINGS,
-                    null, "10");
-            updateIndexStats(db, Tables.PACKAGES,
-                    null, "0");
-            updateIndexStats(db, Tables.DIRECTORIES,
-                    null, "3");
-            updateIndexStats(db, LegacyApiSupport.LegacyTables.SETTINGS,
-                    null, "0");
-            updateIndexStats(db, "android_metadata",
-                    null, "1");
-            updateIndexStats(db, "_sync_state",
-                    "sqlite_autoindex__sync_state_1", "2 1 1");
-            updateIndexStats(db, "_sync_state_metadata",
-                    null, "1");
-            updateIndexStats(db, "properties",
-                    "sqlite_autoindex_properties_1", "4 1");
-
-            // Search index
-            updateIndexStats(db, "search_index_docsize",
-                    null, "9000");
-            updateIndexStats(db, "search_index_content",
-                    null, "9000");
-            updateIndexStats(db, "search_index_stat",
-                    null, "1");
-            updateIndexStats(db, "search_index_segments",
-                    null, "450");
-            updateIndexStats(db, "search_index_segdir",
-                    "sqlite_autoindex_search_index_segdir_1", "9 5 1");
-
-            // Force sqlite to reload sqlite_stat1.
-            db.execSQL("ANALYZE sqlite_master;");
-        } catch (SQLException e) {
-            Log.e(TAG, "Could not update index stats", e);
-        }
-    }
-
-    /**
-     * Stores statistics for a given index.
-     *
-     * @param stats has the following structure: the first index is the expected size of
-     * the table.  The following integer(s) are the expected number of records selected with the
-     * index.  There should be one integer per indexed column.
-     */
-    private void updateIndexStats(SQLiteDatabase db, String table, String index,
-            String stats) {
-        if (index == null) {
-            db.execSQL("DELETE FROM sqlite_stat1 WHERE tbl=? AND idx IS NULL",
-                    new String[] { table });
-        } else {
-            db.execSQL("DELETE FROM sqlite_stat1 WHERE tbl=? AND idx=?",
-                    new String[] { table, index });
-        }
-        db.execSQL("INSERT INTO sqlite_stat1 (tbl,idx,stat) VALUES (?,?,?)",
-                new String[] { table, index, stats });
     }
 
     /**
