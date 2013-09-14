@@ -5319,6 +5319,7 @@ public class ContactsDatabaseHelper extends SQLiteOpenHelper {
         String sortKeyPrimary = null;
         String sortKeyAlternative = null;
         int displayNameStyle = FullNameStyle.UNDEFINED;
+        ContactLocaleUtils localeUtils = ContactLocaleUtils.getInstance();
 
         if (bestDisplayNameSource == DisplayNameSources.STRUCTURED_NAME) {
             displayNameStyle = bestName.fullNameStyle;
@@ -5372,7 +5373,11 @@ public class ContactsDatabaseHelper extends SQLiteOpenHelper {
             }
             if (displayNameStyle == FullNameStyle.CHINESE ||
                     displayNameStyle == FullNameStyle.CJK) {
-                sortKeyPrimary = sortKeyAlternative = sortNamePrimary;
+                if (localeUtils.isLocale(Locale.TAIWAN)) {
+                    sortKeyPrimary = localeUtils.getSortKey(displayNamePrimary, displayNameStyle);
+                } else {
+                    sortKeyPrimary = sortKeyAlternative = sortNamePrimary;
+                }
             }
         }
 
@@ -5385,7 +5390,6 @@ public class ContactsDatabaseHelper extends SQLiteOpenHelper {
         String phonebookLabelAlternative = "";
         int phonebookBucketPrimary = 0;
         int phonebookBucketAlternative = 0;
-        ContactLocaleUtils localeUtils = ContactLocaleUtils.getInstance();
 
         if (sortKeyPrimary != null) {
             phonebookBucketPrimary = localeUtils.getBucketIndex(sortKeyPrimary);
