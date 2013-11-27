@@ -1554,9 +1554,20 @@ public class ContactsProvider2 extends AbstractContactsProvider
     }
 
     /**
-     * (Re)allocates all locale-sensitive structures.
+     * If we are running this in parallel when initializing and creating
+     * directories and databases, we can end up with race conditions that
+     * throws exceptions and puts the file system in a half-initialized state.
      */
     private void initForDefaultLocale() {
+        synchronized (ContactsProvider2.class) {
+            initForDefaultLocaleSynchronized();
+        }
+    }
+
+    /**
+     * (Re)allocates all locale-sensitive structures.
+     */
+    private void initForDefaultLocaleSynchronized() {
         Context context = getContext();
         mLegacyApiSupport =
                 new LegacyApiSupport(context, mContactsHelper, this, mGlobalSearchSupport);
