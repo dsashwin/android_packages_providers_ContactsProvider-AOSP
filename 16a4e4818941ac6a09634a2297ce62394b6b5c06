@@ -1,0 +1,7 @@
+Verified+1: Deckard Autoverifier <deckard@android.com>
+Code-Review+2: Jay Shrauner <shrauner@google.com>
+Submitted-by: Jay Shrauner <shrauner@google.com>
+Submitted-at: Wed, 08 Jan 2014 22:22:47 +0000
+Reviewed-on: https://android-review.googlesource.com/68684
+Project: platform/packages/providers/ContactsProvider
+Branch: refs/heads/master
