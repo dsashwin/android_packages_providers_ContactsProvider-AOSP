@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c52b523_1a940db6",
+        "filename": "src/com/android/providers/contacts/ContactsDatabaseHelper.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2533,
+      "author": {
+        "id": 1003801
+      },
+      "writtenOn": "2014-02-28T22:03:24Z",
+      "side": 1,
+      "message": "I don\u0027t think you need it.",
+      "revId": "dea6e23091a959126752a50712ec7a10b3dde9d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c58ad41_4f807e9d",
+        "filename": "src/com/android/providers/contacts/ContactsDatabaseHelper.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 4041,
+      "author": {
+        "id": 1003801
+      },
+      "writtenOn": "2014-02-28T22:03:24Z",
+      "side": 1,
+      "message": "Don\u0027t use constants in upgrade steps.  These should be frozen in time -- even if we ever update the actual value for the constant, this step should still use the original value.  So just spell it out.  And if we want to change the default value we\u0027ll add another step.  \n\n(so actually step802 is wrong, but well it\u0027s too late to fix that.)",
+      "revId": "dea6e23091a959126752a50712ec7a10b3dde9d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
