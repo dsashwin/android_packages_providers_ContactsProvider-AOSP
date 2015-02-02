@@ -46,6 +46,8 @@ public class HanziToPinyin {
         public static final int LATIN = 1;
         public static final int PINYIN = 2;
         public static final int UNKNOWN = 3;
+        //add for Taiwan
+        public static final int BOPOMOFO = 4;
 
         public Token() {
         }

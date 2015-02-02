@@ -407,6 +407,129 @@ public class ContactLocaleUtils {
         }
     }
 
+    /**
+     * The classes to generate the Chinese style sort and search keys.
+     * <p>
+     * The sorting key is generated as each Chinese character's bopomofo,
+     * followed by space and the character itself. If the character's bopomofo
+     * cannot be found, the character itself will be used.
+     * <p>
+     * The below additional name lookup keys will be generated.
+     *   a. Chinese character's bopomofo and bopomofo's initial character.
+     *   b. Latin word and the initial character for Latin word. The name lookup keys
+     *   are generated to make sure the name can be found from any initial character.
+     */
+    private class ChineseTWContactUtils extends ContactLocaleUtilsBase {
+
+        public ChineseTWContactUtils(LocaleSet locale) {
+            super(locale);
+        }
+
+        @Override
+        public String getSortKey(String displayName) {
+            ArrayList<Token> tokens = HanziToBopomofo.get(displayName);
+            // for max allowed case: 50 Chinese characters, 3 bopomofo for a character.
+            // 100 extra space.
+            final int MAX_NAME_CAPACITY = 300;
+            StringBuilder sb = new StringBuilder(MAX_NAME_CAPACITY);
+            for (Token token : tokens) {
+                if (sb.length() > 0) {
+                    sb.append(' ');
+                }
+                // Put Chinese character's bopomofo string, then proceed
+                // with the character itself.
+                if (Token.BOPOMOFO == token.type) {
+                    sb.append(token.target);
+                    sb.append(' ');
+                    sb.append(token.source);
+                } else {
+                    sb.append(token.source);
+                }
+            }
+            return sb.length() > 0 ? sb.toString() : super.getSortKey(displayName);
+        }
+
+        @Override
+        public Iterator<String> getNameLookupKeys(String name, int nameStyle) {
+            if (nameStyle != FullNameStyle.JAPANESE && nameStyle != FullNameStyle.KOREAN) {
+                return getBopomofoNameLookupKeys(name);
+            }
+            return null;
+        }
+
+        public Iterator<String> getBopomofoNameLookupKeys(String name) {
+            ArrayList<Token> tokens = HanziToBopomofo.get(name);
+
+            HashSet<String> keys = new HashSet<String>(tokens.size() * 3);
+
+            // for max allowed case: 50 Chinese characters,
+            // 3 bopomofo for a chinese character.
+            final int MAX_NAME_ORIGINAL_CAPACITY = 55;
+            final int MAX_NAME_BOPOMOFO_CAPACITY = 155;
+            final int MAX_NAME_INITIAL_CAPACITY = 55;
+
+            final StringBuilder keyBopomofo = new StringBuilder(MAX_NAME_BOPOMOFO_CAPACITY);
+            final StringBuilder keyInitial = new StringBuilder(MAX_NAME_INITIAL_CAPACITY);
+            // There is no space among the Chinese characters, the variant name
+            // lookup key wouldn't work for Chinese. The keyOriginal is used to
+            // build the lookup keys for itself.
+            final StringBuilder keyOriginal = new StringBuilder(MAX_NAME_ORIGINAL_CAPACITY);
+
+            int tPrevType = Token.UNKNOWN;
+            for (Token token : tokens) {
+                if (Token.LATIN == tPrevType) {
+                    if (keyBopomofo.length() > 0) {
+                        keyBopomofo.append(' ');
+                    }
+
+                    if (keyOriginal.length() > 0) {
+                        keyOriginal.append(' ');
+                    }
+                }
+
+                if (Token.BOPOMOFO == token.type) {
+                    keyBopomofo.append(token.target);
+                    keyInitial.append(token.target.charAt(0));
+                } else if (Token.LATIN == token.type) {
+                    keyBopomofo.append(token.source);
+                    keyInitial.append(token.source.charAt(0));
+                }
+                tPrevType = token.type;
+                keyOriginal.append(token.source);
+            }
+
+            // separator
+            int indexStrOriginal = 0;
+            int indexStrBopomofo = 0;
+            int indexStrInitial = 0;
+            for (Token temToken : tokens) {
+                keys.add(keyOriginal.substring(indexStrOriginal));
+                indexStrOriginal += temToken.source.length();
+                if (indexStrOriginal < keyOriginal.length()
+                        && keyOriginal.charAt(indexStrOriginal) == ' ') {
+                    indexStrOriginal++;
+                }
+
+                if (Token.BOPOMOFO != temToken.type && Token.LATIN != temToken.type) {
+                    continue;
+                }
+
+                keys.add(keyBopomofo.substring(indexStrBopomofo));
+                keys.add(keyInitial.substring(indexStrInitial));
+
+                indexStrBopomofo += temToken.target.length();
+                indexStrInitial++;
+
+                if (indexStrBopomofo < keyBopomofo.length()
+                        && keyBopomofo.charAt(indexStrBopomofo) == ' ') {
+                    indexStrBopomofo++;
+                }
+            }
+
+            return keys.iterator();
+        }
+    }
+
     private static final String JAPANESE_LANGUAGE = Locale.JAPANESE.getLanguage().toLowerCase();
 
     private static ContactLocaleUtils sSingleton;
@@ -422,6 +545,8 @@ public class ContactLocaleUtils {
         }
         if (mLocales.isPrimaryLanguage(JAPANESE_LANGUAGE)) {
             mUtils = new JapaneseContactUtils(mLocales);
+        } else if (mLocales.getPrimaryLocale().equals(Locale.TAIWAN)) {
+            mUtils = new ChineseTWContactUtils(mLocales);
         } else if (mLocales.isPrimaryLocaleSimplifiedChinese()) {
             mUtils = new SimplifiedChineseContactUtils(mLocales);
         } else {
