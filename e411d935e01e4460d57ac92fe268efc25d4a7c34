@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "300cbaed_0da63338",
+        "filename": "src/com/android/providers/contacts/AbstractContactsProvider.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1003801
+      },
+      "writtenOn": "2015-04-30T18:32:43Z",
+      "side": 1,
+      "message": "Could you put \" \" between \"if\" and \"(\"?",
+      "revId": "e411d935e01e4460d57ac92fe268efc25d4a7c34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
