@@ -1,0 +1,7 @@
+Code-Review+2: Makoto Onuki <omakoto@google.com>
+Verified+1: Makoto Onuki <omakoto@google.com>
+Submitted-by: Makoto Onuki <omakoto@google.com>
+Submitted-at: Wed, 06 May 2015 17:53:57 +0000
+Reviewed-on: https://android-review.googlesource.com/143370
+Project: platform/packages/providers/ContactsProvider
+Branch: refs/heads/master
