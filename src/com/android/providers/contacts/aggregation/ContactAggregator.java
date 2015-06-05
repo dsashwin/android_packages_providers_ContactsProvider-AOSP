@@ -1047,7 +1047,7 @@ public class ContactAggregator {
         final String sql =
                 " FROM " + Tables.DATA + " AS d1" +
                 " JOIN " + Tables.DATA + " AS d2" +
-                        " ON lower(d1." + Email.ADDRESS + ")= lower(d2." + Email.ADDRESS + ")" +
+                        " ON d1." + Email.ADDRESS + "= d2." + Email.ADDRESS +
                 " WHERE d1." + DataColumns.MIMETYPE_ID + " = " + emailType +
                 " AND d2." + DataColumns.MIMETYPE_ID + " = " + emailType +
                 " AND d1." + Data.RAW_CONTACT_ID + " IN (" + rawContactIdSet1 + ")" +
@@ -1828,7 +1828,7 @@ public class ContactAggregator {
     private interface EmailLookupQuery {
         String TABLE = Tables.DATA + " dataA"
                 + " JOIN " + Tables.DATA + " dataB" +
-                " ON lower(" + "dataA." + Email.DATA + ")=lower(dataB." + Email.DATA + ")"
+                " ON dataA." + Email.DATA + "= dataB." + Email.DATA
                 + " JOIN " + Tables.RAW_CONTACTS +
                 " ON (dataB." + Data.RAW_CONTACT_ID + " = "
                         + Tables.RAW_CONTACTS + "." + RawContacts._ID + ")";
