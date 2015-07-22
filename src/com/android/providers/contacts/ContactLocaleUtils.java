@@ -36,8 +36,10 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
-import libcore.icu.AlphabeticIndex;
-import libcore.icu.AlphabeticIndex.ImmutableIndex;
+// Now using ICU4J instead of Android's JNI access to ICU4C.
+import android.icu.text.AlphabeticIndex;
+import android.icu.text.AlphabeticIndex.ImmutableIndex;
+
 import libcore.icu.Transliterator;
 
 /**
@@ -102,7 +104,7 @@ public class ContactLocaleUtils {
                 .addLabels(LOCALE_GREEK)
                 .addLabels(LOCALE_UKRAINIAN)
                 .addLabels(LOCALE_SERBIAN)
-                .getImmutableIndex();
+                .buildImmutableIndex();
             mAlphabeticIndexBucketCount = mAlphabeticIndex.getBucketCount();
             mNumberBucketIndex = mAlphabeticIndexBucketCount - 1;
         }
@@ -181,7 +183,7 @@ public class ContactLocaleUtils {
             } else if (bucketIndex > mNumberBucketIndex) {
                 --bucketIndex;
             }
-            return mAlphabeticIndex.getBucketLabel(bucketIndex);
+            return mAlphabeticIndex.getBucket(bucketIndex).getLabel();
         }
 
         @SuppressWarnings("unused")
@@ -189,6 +191,7 @@ public class ContactLocaleUtils {
             return null;
         }
 
+      // TODO(ccornelius): Fix to use getBucketLabels().
         public ArrayList<String> getLabels() {
             final int bucketCount = getBucketCount();
             final ArrayList<String> labels = new ArrayList<String>(bucketCount);
