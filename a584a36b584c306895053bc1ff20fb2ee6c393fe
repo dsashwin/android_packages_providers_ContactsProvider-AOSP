@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d538656_3838298c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2015-07-23T08:51:51Z",
+      "side": 1,
+      "message": "nit: Please leave a blank line between the summary and the description.",
+      "revId": "a584a36b584c306895053bc1ff20fb2ee6c393fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8da3927f_a3f4da49",
+        "filename": "src/com/android/providers/contacts/ContactLocaleUtils.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2015-07-23T08:51:51Z",
+      "side": 1,
+      "message": "This comment is unnecessary - mainly because it can\u0027t support itself. The reader will be confused without additional context.\n\nMaybe you should reorder these imports so that they\u0027re grouped together with the rest of the android.* imports ?",
+      "revId": "a584a36b584c306895053bc1ff20fb2ee6c393fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8da3927f_43116612",
+        "filename": "src/com/android/providers/contacts/ContactLocaleUtils.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2015-07-23T08:51:51Z",
+      "side": 1,
+      "message": "indentation is off. I\u0027m curious : why did you decide to attempt this in a separate change ?",
+      "revId": "a584a36b584c306895053bc1ff20fb2ee6c393fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
