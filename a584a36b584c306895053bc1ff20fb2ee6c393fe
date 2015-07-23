@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "8d61d221_f984efad",
+        "filename": "src/com/android/providers/contacts/ContactLocaleUtils.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1019424
+      },
+      "writtenOn": "2015-07-23T16:34:27Z",
+      "side": 1,
+      "message": "Agreed--remove comment, move imports up alphabetically with other android.* imports",
+      "parentUuid": "8da3927f_a3f4da49",
+      "revId": "a584a36b584c306895053bc1ff20fb2ee6c393fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8da3927f_43116612",
         "filename": "src/com/android/providers/contacts/ContactLocaleUtils.java",
         "patchSetId": 1
@@ -47,6 +65,23 @@
       "writtenOn": "2015-07-23T08:51:51Z",
       "side": 1,
       "message": "indentation is off. I\u0027m curious : why did you decide to attempt this in a separate change ?",
+      "revId": "a584a36b584c306895053bc1ff20fb2ee6c393fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "edc5ee24_0e6860e4",
+        "filename": "tests/src/com/android/providers/contacts/ContactLocaleUtilsTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1019424
+      },
+      "writtenOn": "2015-07-23T16:34:27Z",
+      "side": 1,
+      "message": "My only concern is figuring out how this will affect the UI. Presumably we\u0027ll now see a \"...\" as a label at the top of the address book",
       "revId": "a584a36b584c306895053bc1ff20fb2ee6c393fe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
