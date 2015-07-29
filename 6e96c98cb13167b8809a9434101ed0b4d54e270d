@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d68ba9e_3cf27dd8",
+        "filename": "src/com/android/providers/contacts/ContactLocaleUtils.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2015-07-29T15:49:12Z",
+      "side": 1,
+      "message": "can you catch a specific exception here ?",
+      "range": {
+        "startLine": 319,
+        "startChar": 20,
+        "endLine": 319,
+        "endChar": 50
+      },
+      "revId": "6e96c98cb13167b8809a9434101ed0b4d54e270d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
