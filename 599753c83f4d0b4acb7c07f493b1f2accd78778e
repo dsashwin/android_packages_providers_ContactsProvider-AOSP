@@ -1,0 +1,9 @@
+Code-Review+2: Jay Shrauner <shrauner@google.com>
+Code-Review+2: Makoto Onuki <omakoto@google.com>
+Code-Review+2: Narayan Kamath <narayan@google.com>
+Verified+1: Narayan Kamath <narayan@google.com>
+Submitted-by: Narayan Kamath <narayan@google.com>
+Submitted-at: Fri, 31 Jul 2015 12:28:09 +0000
+Reviewed-on: https://android-review.googlesource.com/162002
+Project: platform/packages/providers/ContactsProvider
+Branch: refs/heads/master
