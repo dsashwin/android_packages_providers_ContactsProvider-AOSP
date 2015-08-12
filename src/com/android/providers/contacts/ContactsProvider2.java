@@ -3907,7 +3907,7 @@ public class ContactsProvider2 extends AbstractContactsProvider
                             mDbHelper.get().exceptionMessage("Missing a lookup key", uri));
                 }
                 final String lookupKey = pathSegments.get(2);
-                final long contactId = lookupContactIdByLookupKey(db, lookupKey);
+                final long contactId = lookupContactIdByLookupKey(db, Uri.encode(lookupKey));
                 count = updateContactOptions(db, contactId, values, callerIsSyncAdapter);
                 break;
             }
