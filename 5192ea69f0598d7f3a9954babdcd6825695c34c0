@@ -1,0 +1,8 @@
+Code-Review+2: Makoto Onuki <omakoto@google.com>
+Code-Review+1: tao pei <tao.pei@ck-telecom.com>
+Verified+1: Jay Shrauner <shrauner@google.com>
+Submitted-by: Jay Shrauner <shrauner@google.com>
+Submitted-at: Wed, 19 Aug 2015 16:49:31 +0000
+Reviewed-on: https://android-review.googlesource.com/167337
+Project: platform/packages/providers/ContactsProvider
+Branch: refs/heads/master
