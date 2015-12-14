@@ -18,7 +18,7 @@
     <permission
             android:name="android.permission.SEND_CALL_LOG_CHANGE"
             android:label="Broadcast that a change happened to the call log."
-            android:protectionLevel="signature|system"/>
+            android:protectionLevel="signature|privileged"/>
 
     <application android:process="android.process.acore"
         android:label="@string/app_label"
