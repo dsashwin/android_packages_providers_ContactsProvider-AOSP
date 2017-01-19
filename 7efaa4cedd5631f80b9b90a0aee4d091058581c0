@@ -1,0 +1,9 @@
+Code-Review+2: Przemyslaw Szczepaniak <pszczepaniak@google.com>
+Verified+1: Paul Duffin <paulduffin@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Autosubmit+1: Paul Duffin <paulduffin@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Thu, 19 Jan 2017 11:12:38 +0000
+Reviewed-on: https://android-review.googlesource.com/321922
+Project: platform/packages/providers/ContactsProvider
+Branch: refs/heads/master
