@@ -1,0 +1,9 @@
+Code-Review+2: Makoto Onuki <omakoto@google.com>
+Verified+1: Chih-hung Hsieh <chh@google.com>
+Autosubmit+1: Chih-hung Hsieh <chh@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Tue, 06 Jun 2017 21:57:50 +0000
+Reviewed-on: https://android-review.googlesource.com/410401
+Project: platform/packages/providers/ContactsProvider
+Branch: refs/heads/master
