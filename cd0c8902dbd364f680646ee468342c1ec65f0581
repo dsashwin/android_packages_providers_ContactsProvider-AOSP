@@ -1,0 +1,10 @@
+Code-Review+1: Kenji Yokoyama <kenji.yokoyama@sonymobile.com>
+Code-Review+2: Makoto Onuki <omakoto@google.com>
+Verified+1: Makoto Onuki <omakoto@google.com>
+Autosubmit+1: Makoto Onuki <omakoto@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Fri, 09 Jun 2017 00:39:27 +0000
+Reviewed-on: https://android-review.googlesource.com/411301
+Project: platform/packages/providers/ContactsProvider
+Branch: refs/heads/master
