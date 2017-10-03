@@ -54,6 +54,12 @@ public class LocaleSet {
     }
 
     @VisibleForTesting
+    static boolean isLanguageChineseTW(@Nullable Locale locale) {
+        return isLanguageChinese(locale) &&
+            "TW".equals(locale.getCountry());
+    }
+
+    @VisibleForTesting
     static boolean isLanguageJapanese(@Nullable Locale locale) {
         return locale != null && "ja".equals(locale.getLanguage());
     }

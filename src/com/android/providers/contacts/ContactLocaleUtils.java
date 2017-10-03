@@ -56,6 +56,8 @@ public class ContactLocaleUtils {
     public static final Locale LOCALE_UKRAINIAN = new Locale("uk");
     public static final Locale LOCALE_THAI = new Locale("th");
 
+    private static boolean enableBopomofoSorting = false;
+
     // -- Note for adding locales to sDefaultLabelLocales --
     //
     // AlphabeticIndex.getBucketLabel() uses a binary search across
@@ -163,7 +165,7 @@ public class ContactLocaleUtils {
             boolean allowChinese = true;
 
             for (int i = 0; i < locales.size(); i++) {
-                final Locale locale = locales.get(i);
+                Locale locale = locales.get(i);
 
                 if (ret.contains(locale)) {
                     continue;
@@ -173,6 +175,12 @@ public class ContactLocaleUtils {
                         continue;
                     }
                     allowChinese = false;
+                    /* if the locale is Chinese Taiawn and Bopomofo sorting is
+                     * enabled, set locale to ZHUYIN */
+                    if (LocaleSet.isLanguageChineseTW(locale) &&
+                            enableBopomofoSorting) {
+                        locale = Locale.forLanguageTag("zh-u-co-zhuyin");
+                    }
                 }
                 if (LocaleSet.isLanguageJapanese(locale)) {
                     allowChinese = false;
@@ -525,6 +533,11 @@ public class ContactLocaleUtils {
         }
         Log.i(TAG, "AddressBook Labels [" + mLocales.toString() + "]: "
                 + getLabels().toString());
+    }
+
+    public static void setBopomofoSorting(boolean enable) {
+        enableBopomofoSorting = enable;
+        Log.d(TAG, "Bopomofo sorting is " + (enable ? "enabled" : "disabled"));
     }
 
     public boolean isLocale(LocaleSet locales) {

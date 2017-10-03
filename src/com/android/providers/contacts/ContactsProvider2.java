@@ -1557,6 +1557,8 @@ public class ContactsProvider2 extends AbstractContactsProvider
             Log.d(Constants.PERFORMANCE_TAG, "ContactsProvider2.onCreate start");
         }
         super.onCreate();
+        ContactLocaleUtils.setBopomofoSorting(
+                getContext().getResources().getBoolean(R.bool.enable_bopomofo_sorting));
         setAppOps(AppOpsManager.OP_READ_CONTACTS, AppOpsManager.OP_WRITE_CONTACTS);
         try {
             return initialize();
