@@ -61,7 +61,7 @@ public class CallLogProviderTest extends BaseContactsProvider2Test {
             Voicemails.DIRTY,
             Voicemails.DELETED};
     /** Total number of columns exposed by call_log provider. */
-    private static final int NUM_CALLLOG_FIELDS = 31;
+    private static final int NUM_CALLLOG_FIELDS = 32;
 
     private CallLogProviderTestable mCallLogProvider;
 
@@ -417,6 +417,19 @@ public class CallLogProviderTest extends BaseContactsProvider2Test {
                 getTestCallLogValues(0));
         assertEquals(10, mCallLogProvider.getLastSyncTime(/* forShadow =*/ true));
         assertEquals(0, mCallLogProvider.getLastSyncTime(/* forShadow =*/ false));
+    }
+
+    public void testSetRedirectionComponentName() {
+        ContentValues values = new ContentValues();
+        values.put(Calls.TYPE, Calls.INCOMING_TYPE);
+        values.put(Calls.NUMBER, "1-800-4664-411");
+        values.put(Calls.NUMBER_PRESENTATION, Calls.PRESENTATION_ALLOWED);
+        values.put(Calls.DATE, 1000);
+        values.put(Calls.DURATION, 30);
+        values.put(Calls.NEW, 1);
+        values.put(Calls.REDIRECTION_COMPONENT_NAME, "com.android.test/TestClass");
+        mResolver.insert(Calls.CONTENT_URI, values);
+        assertStoredValues(Calls.CONTENT_URI, values);
     }
 
     public void testCopyEntriesFromCursor_DuplicatesIgnoredCorrectly() {

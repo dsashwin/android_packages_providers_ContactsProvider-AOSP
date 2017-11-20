@@ -39,7 +39,7 @@ import com.android.providers.contacts.util.PropertyUtils;
 public class CallLogDatabaseHelper {
     private static final String TAG = "CallLogDatabaseHelper";
 
-    private static final int DATABASE_VERSION = 5;
+    private static final int DATABASE_VERSION = 6;
 
     private static final boolean DEBUG = false; // DON'T SUBMIT WITH TRUE
 
@@ -128,6 +128,7 @@ public class CallLogDatabaseHelper {
                     Calls.PHONE_ACCOUNT_ID + " TEXT," +
                     Calls.PHONE_ACCOUNT_ADDRESS + " TEXT," +
                     Calls.PHONE_ACCOUNT_HIDDEN + " INTEGER NOT NULL DEFAULT 0," +
+                    Calls.REDIRECTION_COMPONENT_NAME + " TEXT," +
                     Calls.SUB_ID + " INTEGER DEFAULT -1," +
                     Calls.NEW + " INTEGER," +
                     Calls.CACHED_NAME + " TEXT," +
@@ -199,6 +200,10 @@ public class CallLogDatabaseHelper {
 
             if (oldVersion < 5) {
                 upgradeToVersion5(db);
+            }
+
+            if (oldVersion < 6) {
+                upgradeToVersion6(db);
             }
         }
     }
@@ -273,6 +278,14 @@ public class CallLogDatabaseHelper {
      */
     private void upgradeToVersion5(SQLiteDatabase db) {
         db.execSQL("ALTER TABLE calls ADD transcription_state INTEGER NOT NULL DEFAULT 0");
+    }
+
+    /**
+     * Add {@link Calls#REDIRECTION_COMPONENT_NAME} column to the CallLog database.
+     * @param db
+     */
+    private void upgradeToVersion6(SQLiteDatabase db) {
+        db.execSQL("ALTER TABLE calls ADD redirection_component_name TEXT");
     }
 
     /**
