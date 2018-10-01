@@ -1,0 +1,8 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Makoto Onuki <omakoto@google.com>
+Verified+1: Neil Fuller <nfuller@google.com>
+Submitted-by: Neil Fuller <nfuller@google.com>
+Submitted-at: Mon, 01 Oct 2018 19:51:12 +0000
+Reviewed-on: https://android-review.googlesource.com/774006
+Project: platform/packages/providers/ContactsProvider
+Branch: refs/heads/master
