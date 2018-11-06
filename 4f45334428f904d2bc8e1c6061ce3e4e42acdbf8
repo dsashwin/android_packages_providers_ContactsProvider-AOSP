@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "da4a3d8b_07befae3",
+        "filename": "src/com/android/providers/contacts/CallLogDatabaseHelper.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1356846
+      },
+      "writtenOn": "2018-11-06T08:33:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56585c24_d39a7e1e",
+      "revId": "4f45334428f904d2bc8e1c6061ce3e4e42acdbf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "264a86e9_9ca7c7c8",
         "filename": "src/com/android/providers/contacts/CallLogDatabaseHelper.java",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "4f45334428f904d2bc8e1c6061ce3e4e42acdbf8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c7f55db_37154472",
+        "filename": "src/com/android/providers/contacts/CallLogDatabaseHelper.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1356846
+      },
+      "writtenOn": "2018-11-06T08:33:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "264a86e9_9ca7c7c8",
+      "revId": "4f45334428f904d2bc8e1c6061ce3e4e42acdbf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
