@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1344d0bf_ada64ee0",
+        "filename": "src/com/android/providers/contacts/CallLogProvider.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1003801
+      },
+      "writtenOn": "2018-11-07T18:44:20Z",
+      "side": 1,
+      "message": "too long",
+      "revId": "95f9f3fce5261a512d0166b2a0a29c15470da016",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
