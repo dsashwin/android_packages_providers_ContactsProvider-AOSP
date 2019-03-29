@@ -152,12 +152,6 @@ public class CallLogDatabaseHelper {
                     Calls.CALL_SCREENING_COMPONENT_NAME + " TEXT," +
                     Calls.CALL_SCREENING_APP_NAME + " TEXT," +
                     Calls.BLOCK_REASON + " INTEGER NOT NULL DEFAULT 0," +
-                    Calls.CALL_ID_PACKAGE_NAME + " TEXT NULL, " +
-                    Calls.CALL_ID_APP_NAME + " TEXT NULL, " +
-                    Calls.CALL_ID_NAME + " TEXT NULL, " +
-                    Calls.CALL_ID_DESCRIPTION + " TEXT NULL, " +
-                    Calls.CALL_ID_DETAILS + " TEXT NULL, " +
-                    Calls.CALL_ID_NUISANCE_CONFIDENCE + " INTEGER NULL, " +
 
                     Voicemails._DATA + " TEXT," +
                     Voicemails.HAS_CONTENT + " INTEGER," +
@@ -309,16 +303,14 @@ public class CallLogDatabaseHelper {
     }
 
     /**
-     * Add {@link android.telecom.CallIdentification} columns.
+     * No-op; used to add call id columns. We keep this step to retain compatibility with devices in
+     * dogfood which have already got the new columns.
+     * SQLLite3 does not support removing columns, so if they're already added they'll remain in the
+     * database.  There is no harm leaving them as they're all non-null.
      * @param db DB to upgrade
      */
     private void upgradeToVersion7(SQLiteDatabase db) {
-        db.execSQL("ALTER TABLE calls ADD call_id_package_name TEXT NULL");
-        db.execSQL("ALTER TABLE calls ADD call_id_app_name TEXT NULL");
-        db.execSQL("ALTER TABLE calls ADD call_id_name TEXT NULL");
-        db.execSQL("ALTER TABLE calls ADD call_id_description TEXT NULL");
-        db.execSQL("ALTER TABLE calls ADD call_id_details TEXT NULL");
-        db.execSQL("ALTER TABLE calls ADD call_id_nuisance_confidence INTEGER NULL");
+        // No-op
     }
 
     /**
