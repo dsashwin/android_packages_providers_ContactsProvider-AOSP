@@ -16,6 +16,24 @@
       "revId": "a1575d0b2cd34d406bb2c191c6999a15fabf190e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac363d1e_8ce49da1",
+        "filename": "src/com/android/providers/contacts/CallLogDatabaseHelper.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2019-04-02T16:51:27Z",
+      "side": 1,
+      "message": "You make a good point; I will write a new migration step which removes them from the database.  I can rename the old table, make a new table with the proper columns, move all the data into the new table, and then drop the old table.",
+      "parentUuid": "a1f1a37d_3cd3933e",
+      "revId": "a1575d0b2cd34d406bb2c191c6999a15fabf190e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
