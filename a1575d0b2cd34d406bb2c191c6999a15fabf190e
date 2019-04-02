@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1f1a37d_3cd3933e",
+        "filename": "src/com/android/providers/contacts/CallLogDatabaseHelper.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1003801
+      },
+      "writtenOn": "2019-04-02T16:38:39Z",
+      "side": 1,
+      "message": "This will be an issue next time when you try to add columns with the same name... Especially with a different type or a constraint.\n\nCould we just keep the columns? And instead, we can 1) remove them from the projection maps (which you\u0027ve done already) 2) remove them in update() and insert() (i.e. ContentValues.remove() on all the unused columns)",
+      "revId": "a1575d0b2cd34d406bb2c191c6999a15fabf190e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
