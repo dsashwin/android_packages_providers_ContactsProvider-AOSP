@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "111ce520_dca3082b",
+        "filename": "src/com/android/providers/contacts/CallLogDatabaseHelper.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2019-04-03T17:03:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50b0a4af_1e91ab57",
+      "revId": "05472c8fd55df6640e0e7b0e923ab678d751940b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8cb8d5c0_9caf5da2",
         "filename": "src/com/android/providers/contacts/CallLogDatabaseHelper.java",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "05472c8fd55df6640e0e7b0e923ab678d751940b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "844b720f_230cfc42",
+        "filename": "src/com/android/providers/contacts/CallLogDatabaseHelper.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2019-04-03T17:03:56Z",
+      "side": 1,
+      "message": "That was my thought with doing it this way.  I would normally spell everything out but given that there are so many constants I felt I\u0027d probably make a mistake somewhere.",
+      "parentUuid": "8cb8d5c0_9caf5da2",
+      "revId": "05472c8fd55df6640e0e7b0e923ab678d751940b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
