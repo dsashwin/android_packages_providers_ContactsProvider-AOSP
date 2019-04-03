@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50b0a4af_1e91ab57",
+        "filename": "src/com/android/providers/contacts/CallLogDatabaseHelper.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1003801
+      },
+      "writtenOn": "2019-04-03T16:55:50Z",
+      "side": 1,
+      "message": "nit: Line too long.",
+      "revId": "05472c8fd55df6640e0e7b0e923ab678d751940b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cb8d5c0_9caf5da2",
+        "filename": "src/com/android/providers/contacts/CallLogDatabaseHelper.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1003801
+      },
+      "writtenOn": "2019-04-03T16:55:50Z",
+      "side": 1,
+      "message": "FYI: The convention here (in CP2.apk) is that, in upgrade steps, don\u0027t use any constants and hard code everything, because if we ever decide to remove a column in the future, for example, you\u0027d have to rewrite old upgrade steps that refer to the column.\n\nHowever I never actually faced that issue, rewriting this many constants would be error-prone. More over if we ever actually face the issue, we can always inline the specific constants.\n\nSo I\u0027m okay with this code.",
+      "revId": "05472c8fd55df6640e0e7b0e923ab678d751940b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
