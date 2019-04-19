@@ -140,6 +140,7 @@ public class ContactsDatabaseHelper extends SQLiteOpenHelper {
      */
     static final int DATABASE_VERSION = 1300;
     private static final int MINIMUM_SUPPORTED_VERSION = 700;
+    private static final int NUM_MATCHED_DIGIT = 11;
 
     @VisibleForTesting
     static final boolean DISALLOW_SUB_QUERIES = false;
@@ -3033,7 +3034,7 @@ public class ContactsDatabaseHelper extends SQLiteOpenHelper {
                             String.valueOf(dataIds[i]),
                             String.valueOf(rawContactIds[i]),
                             normalized,
-                            PhoneNumberUtils.toCallerIDMinMatch(normalized)});
+                            PhoneNumberUtils.toCallerIDMinMatch(normalized, NUM_MATCHED_DIGIT)});
             }
         }
     }
@@ -4225,7 +4226,7 @@ public class ContactsDatabaseHelper extends SQLiteOpenHelper {
     public void buildPhoneLookupAndContactQuery(
             SQLiteQueryBuilder qb, String normalizedNumber, String numberE164) {
 
-        String minMatch = PhoneNumberUtils.toCallerIDMinMatch(normalizedNumber);
+        String minMatch = PhoneNumberUtils.toCallerIDMinMatch(normalizedNumber, NUM_MATCHED_DIGIT);
         StringBuilder sb = new StringBuilder();
         appendPhoneLookupTables(sb, minMatch, true);
         qb.setTables(sb.toString());
@@ -4242,7 +4243,7 @@ public class ContactsDatabaseHelper extends SQLiteOpenHelper {
      * @param number The phone number to search for.
      */
     public void buildFallbackPhoneLookupAndContactQuery(SQLiteQueryBuilder qb, String number) {
-        final String minMatch = PhoneNumberUtils.toCallerIDMinMatch(number);
+        final String minMatch = PhoneNumberUtils.toCallerIDMinMatch(number, NUM_MATCHED_DIGIT);
         final StringBuilder sb = new StringBuilder();
         // Append lookup tables.
         sb.append(Tables.RAW_CONTACTS);
@@ -4287,7 +4288,7 @@ public class ContactsDatabaseHelper extends SQLiteOpenHelper {
 
     public String buildPhoneLookupAsNestedQuery(String number) {
         StringBuilder sb = new StringBuilder();
-        final String minMatch = PhoneNumberUtils.toCallerIDMinMatch(number);
+        final String minMatch = PhoneNumberUtils.toCallerIDMinMatch(number, NUM_MATCHED_DIGIT);
         sb.append("(SELECT DISTINCT raw_contact_id" + " FROM ");
         appendPhoneLookupTables(sb, minMatch, false);
         sb.append(" WHERE ");
