@@ -33,6 +33,8 @@ import com.android.providers.contacts.aggregation.AbstractContactAggregator;
  */
 public class DataRowHandlerForPhoneNumber extends DataRowHandlerForCommonDataKind {
 
+    private static final int NUM_MATCHED_DIGIT = 11;
+
     public DataRowHandlerForPhoneNumber(Context context,
             ContactsDatabaseHelper dbHelper, AbstractContactAggregator aggregator) {
         super(context, dbHelper, aggregator, Phone.CONTENT_ITEM_TYPE, Phone.TYPE, Phone.LABEL);
@@ -123,13 +125,13 @@ public class DataRowHandlerForPhoneNumber extends DataRowHandlerForCommonDataKin
                 phoneValues.put(PhoneLookupColumns.DATA_ID, dataId);
                 phoneValues.put(PhoneLookupColumns.NORMALIZED_NUMBER, normalizedNumber);
                 phoneValues.put(PhoneLookupColumns.MIN_MATCH,
-                        PhoneNumberUtils.toCallerIDMinMatch(normalizedNumber));
+                        PhoneNumberUtils.toCallerIDMinMatch(normalizedNumber, NUM_MATCHED_DIGIT));
                 db.insert(Tables.PHONE_LOOKUP, null, phoneValues);
 
                 if (numberE164 != null && !numberE164.equals(normalizedNumber)) {
                     phoneValues.put(PhoneLookupColumns.NORMALIZED_NUMBER, numberE164);
                     phoneValues.put(PhoneLookupColumns.MIN_MATCH,
-                            PhoneNumberUtils.toCallerIDMinMatch(numberE164));
+                            PhoneNumberUtils.toCallerIDMinMatch(numberE164, NUM_MATCHED_DIGIT));
                     db.insert(Tables.PHONE_LOOKUP, null, phoneValues);
                 }
             }
