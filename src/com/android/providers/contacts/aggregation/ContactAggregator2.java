@@ -668,8 +668,10 @@ public class ContactAggregator2 extends AbstractContactAggregator {
         mSelectionArgs2[0] = String.valueOf(rawContactId);
         mSelectionArgs2[1] = mDbHelper.getUseStrictPhoneNumberComparisonParameter();
         Cursor c = db.query(PhoneLookupQuery.TABLE, PhoneLookupQuery.COLUMNS,
-                PhoneLookupQuery.SELECTION,
+                mSelectionArgs2[1].equals("1") ? PhoneLookupQuery.SELECTION
+                : PhoneLookupQuery.SELECTION_MIN_MATCH,
                 mSelectionArgs2, null, null, null, SECONDARY_HIT_LIMIT_STRING);
+
         try {
             while (c.moveToNext()) {
                 long rId = c.getLong(PhoneLookupQuery.RAW_CONTACT_ID);
