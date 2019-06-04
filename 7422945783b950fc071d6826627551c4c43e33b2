@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b00faf6_09c19d9b",
+        "filename": "src/com/android/providers/contacts/ContactsDatabaseHelper.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 4368,
+      "author": {
+        "id": 1121603
+      },
+      "writtenOn": "2019-06-04T02:17:54Z",
+      "side": 1,
+      "message": "Remove",
+      "range": {
+        "startLine": 4368,
+        "startChar": 14,
+        "endLine": 4368,
+        "endChar": 22
+      },
+      "revId": "7422945783b950fc071d6826627551c4c43e33b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
