@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8a89ca62_fe9c5e85",
+        "filename": "src/com/android/providers/contacts/CallLogProvider.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1501806
+      },
+      "writtenOn": "2019-06-21T06:38:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69a3d09d_d3a054f1",
+      "range": {
+        "startLine": 338,
+        "startChar": 76,
+        "endLine": 338,
+        "endChar": 106
+      },
+      "revId": "6eb7762e00e0926bd13ecdaebc66cab6d923b585",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4961a0be_aa6d8ee7",
         "filename": "src/com/android/providers/contacts/ContactsDatabaseHelper.java",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "6eb7762e00e0926bd13ecdaebc66cab6d923b585",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "372f242d_c5f452f0",
+        "filename": "src/com/android/providers/contacts/ContactsDatabaseHelper.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 4367,
+      "author": {
+        "id": 1501806
+      },
+      "writtenOn": "2019-06-21T06:38:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4961a0be_aa6d8ee7",
+      "range": {
+        "startLine": 4367,
+        "startChar": 11,
+        "endLine": 4367,
+        "endChar": 15
+      },
+      "revId": "6eb7762e00e0926bd13ecdaebc66cab6d923b585",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7888689f_5caf4b61",
+        "filename": "src/com/android/providers/contacts/aggregation/AbstractContactAggregator.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1501806
+      },
+      "writtenOn": "2019-06-21T06:38:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92812062_759ebb34",
+      "range": {
+        "startLine": 798,
+        "startChar": 99,
+        "endLine": 798,
+        "endChar": 107
+      },
+      "revId": "6eb7762e00e0926bd13ecdaebc66cab6d923b585",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34c70c7c_54f74db9",
         "filename": "src/com/android/providers/contacts/aggregation/ContactAggregator2.java",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "6eb7762e00e0926bd13ecdaebc66cab6d923b585",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "674d41c5_83490a0c",
+        "filename": "src/com/android/providers/contacts/aggregation/ContactAggregator2.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1501806
+      },
+      "writtenOn": "2019-06-21T06:38:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34c70c7c_54f74db9",
+      "range": {
+        "startLine": 669,
+        "startChar": 48,
+        "endLine": 669,
+        "endChar": 103
+      },
+      "revId": "6eb7762e00e0926bd13ecdaebc66cab6d923b585",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

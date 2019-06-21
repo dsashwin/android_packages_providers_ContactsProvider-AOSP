@@ -46,6 +46,30 @@
       "revId": "7422945783b950fc071d6826627551c4c43e33b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "599dff47_acdb1ae4",
+        "filename": "src/com/android/providers/contacts/ContactsDatabaseHelper.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 4368,
+      "author": {
+        "id": 1501806
+      },
+      "writtenOn": "2019-06-21T06:38:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52824a24_5d441642",
+      "range": {
+        "startLine": 4368,
+        "startChar": 14,
+        "endLine": 4368,
+        "endChar": 22
+      },
+      "revId": "7422945783b950fc071d6826627551c4c43e33b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
