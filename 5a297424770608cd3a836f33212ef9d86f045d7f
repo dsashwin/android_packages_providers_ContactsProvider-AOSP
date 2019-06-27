@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71bf6757_be8cafbb",
+        "filename": "src/com/android/providers/contacts/aggregation/ContactAggregator.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1301101
+      },
+      "writtenOn": "2019-06-27T19:19:07Z",
+      "side": 1,
+      "message": "Question from Makoto: \n\"Actually, how does it work? It uses the same PhoneLookupQuery.SELECTION for both cases... They both should have the same number of arguments...?\"",
+      "revId": "5a297424770608cd3a836f33212ef9d86f045d7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56d3c56f_e9e621f3",
+        "filename": "src/com/android/providers/contacts/aggregation/ContactAggregator2.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1301101
+      },
+      "writtenOn": "2019-06-27T19:19:07Z",
+      "side": 1,
+      "message": "Question from Makoto:\n\"same, same number of arguments?\"",
+      "revId": "5a297424770608cd3a836f33212ef9d86f045d7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
