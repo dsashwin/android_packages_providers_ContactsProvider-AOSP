@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e08b51c_8f1f9a04",
+        "filename": "src/com/android/providers/contacts/aggregation/AbstractContactAggregator.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1194,
+      "author": {
+        "id": 1121603
+      },
+      "writtenOn": "2019-06-28T06:53:23Z",
+      "side": 1,
+      "message": "Remove SELECTION_MIN_MATCH and fix here.",
+      "range": {
+        "startLine": 1194,
+        "startChar": 53,
+        "endLine": 1194,
+        "endChar": 56
+      },
+      "revId": "2b0aeb83bd64fdf9ed67a2a3aa5b349991784738",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14948117_425e611c",
+        "filename": "src/com/android/providers/contacts/aggregation/ContactAggregator.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1121603
+      },
+      "writtenOn": "2019-06-28T06:53:23Z",
+      "side": 1,
+      "message": "Just use mSelectionArgs1 for rawContactId instead.",
+      "range": {
+        "startLine": 806,
+        "startChar": 16,
+        "endLine": 808,
+        "endChar": 31
+      },
+      "revId": "2b0aeb83bd64fdf9ed67a2a3aa5b349991784738",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "440b7289_23ee9d19",
+        "filename": "src/com/android/providers/contacts/aggregation/ContactAggregator2.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1121603
+      },
+      "writtenOn": "2019-06-28T06:53:23Z",
+      "side": 1,
+      "message": "Just use mSelectionArgs1 for rawContactId instead.",
+      "range": {
+        "startLine": 671,
+        "startChar": 16,
+        "endLine": 673,
+        "endChar": 31
+      },
+      "revId": "2b0aeb83bd64fdf9ed67a2a3aa5b349991784738",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9986c4d3_357f8177",
+        "filename": "src/com/android/providers/contacts/aggregation/ContactAggregator2.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1121603
+      },
+      "writtenOn": "2019-06-28T06:53:23Z",
+      "side": 1,
+      "message": "Should fix it as well",
+      "range": {
+        "startLine": 1030,
+        "startChar": 24,
+        "endLine": 1031,
+        "endChar": 49
+      },
+      "revId": "2b0aeb83bd64fdf9ed67a2a3aa5b349991784738",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
