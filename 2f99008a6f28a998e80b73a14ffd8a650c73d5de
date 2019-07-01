@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8badd1c7_a8f57588",
+        "filename": "src/com/android/providers/contacts/aggregation/ContactAggregator2.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1121603
+      },
+      "writtenOn": "2019-07-01T10:37:38Z",
+      "side": 1,
+      "message": "nit: Please use 8 space indents.(Please see https://source.android.com/setup/contribute/code-style)",
+      "range": {
+        "startLine": 1047,
+        "startChar": 24,
+        "endLine": 1049,
+        "endChar": 95
+      },
+      "revId": "2f99008a6f28a998e80b73a14ffd8a650c73d5de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
