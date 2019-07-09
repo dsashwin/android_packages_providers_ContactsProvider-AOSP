@@ -22,6 +22,30 @@
       "revId": "71a2724810922246196144735ddd4211111d74e4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a99abc7e_1921164c",
+        "filename": "src/com/android/providers/contacts/aggregation/ContactAggregator.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1121603
+      },
+      "writtenOn": "2019-07-09T22:29:25Z",
+      "side": 1,
+      "message": "PhoneLookupQuery.SELECTION_MIN_MATCH is used for new comparison scheme instead.",
+      "parentUuid": "8e0e5c4f_dc065c6e",
+      "range": {
+        "startLine": 817,
+        "startChar": 25,
+        "endLine": 817,
+        "endChar": 47
+      },
+      "revId": "71a2724810922246196144735ddd4211111d74e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
