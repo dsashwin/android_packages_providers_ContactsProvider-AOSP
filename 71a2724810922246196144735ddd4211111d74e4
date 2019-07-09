@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e0e5c4f_dc065c6e",
+        "filename": "src/com/android/providers/contacts/aggregation/ContactAggregator.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1003801
+      },
+      "writtenOn": "2019-07-09T14:25:28Z",
+      "side": 1,
+      "message": "Wait, it still uses the same query for both cases? So that\u0027s not actually a problem? (even though you pass different numbers of arguments here and the above case?)",
+      "range": {
+        "startLine": 817,
+        "startChar": 25,
+        "endLine": 817,
+        "endChar": 47
+      },
+      "revId": "71a2724810922246196144735ddd4211111d74e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
