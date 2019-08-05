@@ -1,0 +1,9 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Hui Yu <huiyu@google.com>
+Code-Review+1: Makoto Onuki <omakoto@google.com>
+Verified+1: Taesu Lee <taesu82.lee@samsung.com>
+Submitted-by: Hui Yu <huiyu@google.com>
+Submitted-at: Mon, 05 Aug 2019 21:41:56 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/packages/providers/ContactsProvider/+/1008679
+Project: platform/packages/providers/ContactsProvider
+Branch: refs/heads/master
