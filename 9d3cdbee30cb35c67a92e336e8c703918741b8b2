@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "510b857d_31083498",
+        "filename": "src/com/android/providers/contacts/CallLogProvider.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1003801
+      },
+      "writtenOn": "2019-10-14T22:14:42Z",
+      "side": 1,
+      "message": "FYI: There\u0027s a newer version of this API. Pass TelecomManager.class, and you won\u0027t need the cast.",
+      "range": {
+        "startLine": 747,
+        "startChar": 28,
+        "endLine": 747,
+        "endChar": 51
+      },
+      "revId": "9d3cdbee30cb35c67a92e336e8c703918741b8b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
