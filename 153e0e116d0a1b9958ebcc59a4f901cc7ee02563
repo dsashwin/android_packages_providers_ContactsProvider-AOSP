@@ -1,0 +1,6 @@
+Code-Review+2: Makoto Onuki <omakoto@google.com>
+Submitted-by: Chen Xu <fionaxu@google.com>
+Submitted-at: Fri, 25 Oct 2019 17:27:43 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/packages/providers/ContactsProvider/+/1147689
+Project: platform/packages/providers/ContactsProvider
+Branch: refs/heads/master
