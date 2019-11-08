@@ -1,0 +1,8 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Tyler Gunn <tgunn@google.com>
+Code-Review+2: Makoto Onuki <omakoto@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Fri, 08 Nov 2019 15:46:51 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/packages/providers/ContactsProvider/+/1156873
+Project: platform/packages/providers/ContactsProvider
+Branch: refs/heads/master
