@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e14f0e89_fe82c824",
+        "filename": "tests/src/com/android/providers/contacts/CallLogProviderTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1087703
+      },
+      "writtenOn": "2019-12-12T23:17:54Z",
+      "side": 1,
+      "message": "use the NOT_MISSED constant here as well",
+      "range": {
+        "startLine": 200,
+        "startChar": 26,
+        "endLine": 200,
+        "endChar": 27
+      },
+      "revId": "e70191e8d6d3c845f4752343995f4eab105a19bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
