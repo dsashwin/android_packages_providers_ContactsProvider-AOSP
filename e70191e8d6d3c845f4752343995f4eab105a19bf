@@ -22,6 +22,30 @@
       "revId": "e70191e8d6d3c845f4752343995f4eab105a19bf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f9ac467_ba2d3e97",
+        "filename": "tests/src/com/android/providers/contacts/CallLogProviderTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1570596
+      },
+      "writtenOn": "2019-12-16T19:14:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e14f0e89_fe82c824",
+      "range": {
+        "startLine": 200,
+        "startChar": 26,
+        "endLine": 200,
+        "endChar": 27
+      },
+      "revId": "e70191e8d6d3c845f4752343995f4eab105a19bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
