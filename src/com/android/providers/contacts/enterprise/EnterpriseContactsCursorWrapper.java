@@ -35,6 +35,9 @@ import android.util.Log;
 import com.android.internal.util.ArrayUtils;
 import com.android.providers.contacts.ContactsProvider2;
 
+import java.util.List;
+import java.util.Objects;
+
 /**
  * Wrap cursor returned from work-side ContactsProvider in order to rewrite values in some colums
  */
@@ -101,8 +104,8 @@ public class EnterpriseContactsCursorWrapper extends CursorWrapper {
                 // TODO: Remove this conditional block once accessing sounds in corp
                 // profile becomes possible.
                 if (ringtoneUri != null
-                        && !Uri.parse(ringtoneUri).isPathPrefixMatch(
-                                MediaStore.Audio.Media.INTERNAL_CONTENT_URI)) {
+                        && !isPathPrefixMatch(Uri.parse(ringtoneUri),
+                        MediaStore.Audio.Media.INTERNAL_CONTENT_URI)) {
                     ringtoneUri = null;
                 }
                 return ringtoneUri;
@@ -210,5 +213,24 @@ public class EnterpriseContactsCursorWrapper extends CursorWrapper {
             Log.e(TAG, "EnterpriseContactsCursorWrapper contains invalid PHOTO_URI");
             return null;
         }
+    }
+
+    private boolean isPathPrefixMatch(Uri uriA, Uri uriB) {
+        if (!Objects.equals(uriA.getScheme(), uriB.getScheme())) return false;
+        if (!Objects.equals(uriA.getAuthority(), uriB.getAuthority())) return false;
+
+        List<String> segA = uriA.getPathSegments();
+        List<String> segB = uriB.getPathSegments();
+
+        final int size = segB.size();
+        if (segA.size() < size) return false;
+
+        for (int i = 0; i < size; i++) {
+            if (!Objects.equals(segA.get(i), segB.get(i))) {
+                return false;
+            }
+        }
+
+        return true;
     }
 }
