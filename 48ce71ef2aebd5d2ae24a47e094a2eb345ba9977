@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57c44ce0_a83fa8d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1003801
+      },
+      "writtenOn": "2020-01-23T21:09:18Z",
+      "side": 1,
+      "message": "Could you say the exact command you used? e.g. \"Test: atest XXX\"",
+      "revId": "48ce71ef2aebd5d2ae24a47e094a2eb345ba9977",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
