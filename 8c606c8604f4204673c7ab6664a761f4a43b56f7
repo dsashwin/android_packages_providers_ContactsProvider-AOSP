@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9c8b7f2_9e237e1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221112
+      },
+      "writtenOn": "2020-07-27T17:40:44Z",
+      "side": 1,
+      "message": "\u003e Patch Set 1:\n\u003e \n\u003e I\u0027m looking for someone who knows Thai in our side.\n\u003e \n\u003e In the meantime, could you add some unit tests please?\n\nthanks Onuki-san, I will try",
+      "revId": "8c606c8604f4204673c7ab6664a761f4a43b56f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
