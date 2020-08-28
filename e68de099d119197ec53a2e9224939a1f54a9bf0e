@@ -1,0 +1,10 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Code-Review+2: Makoto Onuki <omakoto@google.com>
+Code-Review+2: Grace Jia <xiaotonj@google.com>
+Open-Source-Licensing+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Submitted-by: Grace Jia <xiaotonj@google.com>
+Submitted-at: Fri, 28 Aug 2020 15:36:57 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/packages/providers/ContactsProvider/+/1414046
+Project: platform/packages/providers/ContactsProvider
+Branch: refs/heads/master
