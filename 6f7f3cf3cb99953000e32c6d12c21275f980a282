@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18fefb20_c0b51b4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003801
+      },
+      "writtenOn": "2020-09-29T17:12:40Z",
+      "side": 1,
+      "message": "I\u0027m not sure if we\u0027re allowed to submit on this branch directly, but assuming that, cherry-picking the CL is okay by me...",
+      "revId": "6f7f3cf3cb99953000e32c6d12c21275f980a282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
