@@ -1,0 +1,9 @@
+Lint+1: Lint 🤖 <android-build-ayeaye@system.gserviceaccount.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Open-Source-Licensing+1: Lint 🤖 <android-build-ayeaye@system.gserviceaccount.com>
+Code-Review+2: Makoto Onuki <omakoto@google.com>
+Submitted-by: Patrick Baumann <patb@google.com>
+Submitted-at: Thu, 01 Oct 2020 18:26:11 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/packages/providers/ContactsProvider/+/1441119
+Project: platform/packages/providers/ContactsProvider
+Branch: refs/heads/master
