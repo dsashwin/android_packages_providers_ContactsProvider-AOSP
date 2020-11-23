@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54566f37_dec35e3d",
+        "filename": "src/com/android/providers/contacts/CallLogDatabaseHelper.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2020-11-23T17:23:06Z",
+      "side": 1,
+      "message": "Did you intend to change the database version?  I\u0027m thinking this should probably stay at 8.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 50
+      },
+      "revId": "33ae9575489b98d0bb2131d0810a30224d63ff55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "819c8f25_21d59fe4",
+        "filename": "src/com/android/providers/contacts/ContactsProvider2.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 6661,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2020-11-23T17:23:06Z",
+      "side": 1,
+      "message": "Ooops; pretty sure you don\u0027t want to be immortalized in the logcat logs.",
+      "range": {
+        "startLine": 6661,
+        "startChar": 16,
+        "endLine": 6661,
+        "endChar": 55
+      },
+      "revId": "33ae9575489b98d0bb2131d0810a30224d63ff55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17dc0b29_87850e06",
+        "filename": "src/com/android/providers/contacts/PhoneLookupWithStarPrefix.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2020-11-23T17:23:06Z",
+      "side": 1,
+      "message": "Should be public static (I know it\u0027s the same, but for consistency)\n\nMight be good to add a javadoc block here to explain what this is doing.",
+      "range": {
+        "startLine": 153,
+        "startChar": 25,
+        "endLine": 153,
+        "endChar": 49
+      },
+      "revId": "33ae9575489b98d0bb2131d0810a30224d63ff55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ae20af0_4a246185",
+        "filename": "src/com/android/providers/contacts/PhoneLookupWithStarPrefix.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2020-11-23T17:23:06Z",
+      "side": 1,
+      "message": "I\u0027d just remove; looks like this is where it\u0027s going to live?",
+      "range": {
+        "startLine": 155,
+        "startChar": 8,
+        "endLine": 155,
+        "endChar": 66
+      },
+      "revId": "33ae9575489b98d0bb2131d0810a30224d63ff55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57bdeb6b_5315dfd1",
+        "filename": "tests/src/com/android/providers/contacts/ContactsProvider2Test.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1690,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2020-11-23T17:23:06Z",
+      "side": 1,
+      "message": "Do you want to keep the traces in?",
+      "range": {
+        "startLine": 1690,
+        "startChar": 8,
+        "endLine": 1690,
+        "endChar": 40
+      },
+      "revId": "33ae9575489b98d0bb2131d0810a30224d63ff55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

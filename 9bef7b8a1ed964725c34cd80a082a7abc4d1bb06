@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f2d757a_06cdb9c3",
+        "filename": "src/com/android/providers/contacts/CallLogDatabaseHelper.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2020-11-23T17:23:06Z",
+      "side": 1,
+      "message": "Is this needed?",
+      "range": {
+        "startLine": 42,
+        "startChar": 46,
+        "endLine": 42,
+        "endChar": 50
+      },
+      "revId": "9bef7b8a1ed964725c34cd80a082a7abc4d1bb06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
