@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42356b33_201000e2",
+        "filename": "src/com/android/providers/contacts/CallLogDatabaseHelper.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1570596
+      },
+      "writtenOn": "2020-11-25T00:45:24Z",
+      "side": 1,
+      "message": "If it\u0027s 8, there\u0027ll be exception when running the database:\nAndroidRuntime: android.database.sqlite.SQLiteException: Can\u0027t downgrade database from version 9 to 8",
+      "parentUuid": "54566f37_dec35e3d",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 50
+      },
+      "revId": "33ae9575489b98d0bb2131d0810a30224d63ff55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "819c8f25_21d59fe4",
         "filename": "src/com/android/providers/contacts/ContactsProvider2.java",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2020-11-23T17:23:06Z",
       "side": 1,
       "message": "Ooops; pretty sure you don\u0027t want to be immortalized in the logcat logs.",
+      "range": {
+        "startLine": 6661,
+        "startChar": 16,
+        "endLine": 6661,
+        "endChar": 55
+      },
+      "revId": "33ae9575489b98d0bb2131d0810a30224d63ff55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b911e28_418345f1",
+        "filename": "src/com/android/providers/contacts/ContactsProvider2.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 6661,
+      "author": {
+        "id": 1570596
+      },
+      "writtenOn": "2020-11-25T00:45:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "819c8f25_21d59fe4",
       "range": {
         "startLine": 6661,
         "startChar": 16,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a58a903_f27ae28c",
+        "filename": "src/com/android/providers/contacts/PhoneLookupWithStarPrefix.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1570596
+      },
+      "writtenOn": "2020-11-25T00:45:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17dc0b29_87850e06",
+      "range": {
+        "startLine": 153,
+        "startChar": 25,
+        "endLine": 153,
+        "endChar": 49
+      },
+      "revId": "33ae9575489b98d0bb2131d0810a30224d63ff55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ae20af0_4a246185",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69ce325c_2a4acff1",
+        "filename": "src/com/android/providers/contacts/PhoneLookupWithStarPrefix.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1570596
+      },
+      "writtenOn": "2020-11-25T00:45:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ae20af0_4a246185",
+      "range": {
+        "startLine": 155,
+        "startChar": 8,
+        "endLine": 155,
+        "endChar": 66
+      },
+      "revId": "33ae9575489b98d0bb2131d0810a30224d63ff55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57bdeb6b_5315dfd1",
@@ -106,6 +202,30 @@
       "writtenOn": "2020-11-23T17:23:06Z",
       "side": 1,
       "message": "Do you want to keep the traces in?",
+      "range": {
+        "startLine": 1690,
+        "startChar": 8,
+        "endLine": 1690,
+        "endChar": 40
+      },
+      "revId": "33ae9575489b98d0bb2131d0810a30224d63ff55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d9f97a8_d390ed74",
+        "filename": "tests/src/com/android/providers/contacts/ContactsProvider2Test.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1690,
+      "author": {
+        "id": 1570596
+      },
+      "writtenOn": "2020-11-25T00:45:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57bdeb6b_5315dfd1",
       "range": {
         "startLine": 1690,
         "startChar": 8,
