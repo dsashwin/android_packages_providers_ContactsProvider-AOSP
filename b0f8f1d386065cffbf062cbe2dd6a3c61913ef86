@@ -1,0 +1,9 @@
+Open-Source-Licensing+1: Lint 🤖 <ayeaye-gerrit@google.com>
+Code-Review+2: Makoto Onuki <omakoto@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <ayeaye-gerrit@google.com>
+Submitted-by: Makoto Onuki <omakoto@google.com>
+Submitted-at: Mon, 07 Dec 2020 16:09:48 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/packages/providers/ContactsProvider/+/1518026
+Project: platform/packages/providers/ContactsProvider
+Branch: refs/heads/master
