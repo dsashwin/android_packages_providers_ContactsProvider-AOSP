@@ -12,6 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+package {
+    default_applicable_licenses: ["packages_providers_ContactsProvider_license"],
+}
+
 java_library {
     name: "ContactsProviderTestUtils",
     srcs: ["src/**/*.java"],
