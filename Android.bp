@@ -30,6 +30,7 @@ android_app {
     static_libs: [
         "android-common",
         "com.android.vcard",
+        "error_prone_annotations",
         "guava",
     ],
 
