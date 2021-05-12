@@ -2681,7 +2681,12 @@ public class ContactsProvider2 extends AbstractContactsProvider
             accountName = valueAccountName;
             accountType = valueAccountType;
         } else {
-            return null;
+            final Context context = getContext();
+            accountName = RawContacts.getLocalAccountName(context);
+            accountType = RawContacts.getLocalAccountType(context);
+            if (TextUtils.isEmpty(accountName) && TextUtils.isEmpty(accountType)) {
+                return null;
+            }
         }
 
         // Use cached Account object when matches, otherwise create
