@@ -203,7 +203,6 @@ public class CallLogDatabaseHelper {
                     VoicemailContract.Status.SOURCE_TYPE + " TEXT" +
                     ");");
 
-            migrateFromLegacyTables(db);
         }
 
         @Override
@@ -536,7 +535,7 @@ public class CallLogDatabaseHelper {
      * Perform the migration from the contacts2.db (of the latest version) to the current calllog/
      * voicemail status tables.
      */
-    private void migrateFromLegacyTables(SQLiteDatabase calllog) {
+    void migrateFromLegacyTables(SQLiteDatabase calllog) {
         final SQLiteDatabase contacts = getContactsWritableDatabaseForMigration();
 
         if (contacts == null) {

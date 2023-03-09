@@ -1339,6 +1339,9 @@ public class CallLogProvider extends ContentProvider {
                     Log.i(TAG, "performBackgroundTask for pending PhoneAccountHandle migration");
                     mDbHelper.migrateIccIdToSubId();
                 }
+                if (!isShadow()) {
+                    mDbHelper.migrateFromLegacyTables(mDbHelper.getWritableDatabase());
+                }
                 syncEntries();
             } finally {
                 mReadAccessLatch.countDown();
