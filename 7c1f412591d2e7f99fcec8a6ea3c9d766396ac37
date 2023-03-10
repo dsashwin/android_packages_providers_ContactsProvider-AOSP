@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce8d1dc6_bf92f7f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1897843
+      },
+      "writtenOn": "2023-03-10T11:51:48Z",
+      "side": 1,
+      "message": "Adding reviewers based on OWNER:s file",
+      "revId": "7c1f412591d2e7f99fcec8a6ea3c9d766396ac37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
