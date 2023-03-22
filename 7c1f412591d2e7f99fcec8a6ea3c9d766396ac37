@@ -50,6 +50,40 @@
       "message": "Hi, I\u0027ll reply on the bug... I think we should rather remove the migration code at this point...",
       "revId": "7c1f412591d2e7f99fcec8a6ea3c9d766396ac37",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1827afa2_9f712384",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003801
+      },
+      "writtenOn": "2023-03-22T16:11:25Z",
+      "side": 1,
+      "message": "Please see my reply on the bug. Thanks!",
+      "revId": "7c1f412591d2e7f99fcec8a6ea3c9d766396ac37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14823724_0b94c0d4",
+        "filename": "src/com/android/providers/contacts/CallLogProvider.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1342,
+      "author": {
+        "id": 1003801
+      },
+      "writtenOn": "2023-03-22T16:11:25Z",
+      "side": 1,
+      "message": "As I wrote in the bug, I\u0027d just remove it, unless Sony has a reason to support migrating from android M to android V...",
+      "revId": "7c1f412591d2e7f99fcec8a6ea3c9d766396ac37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
