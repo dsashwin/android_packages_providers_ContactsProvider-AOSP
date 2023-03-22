@@ -33,6 +33,23 @@
       "message": "We think this was introduced with commit 809e04f27d64ceb928ec7ad154be7f66937307d2 (b/185235527).",
       "revId": "7c1f412591d2e7f99fcec8a6ea3c9d766396ac37",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd3f3c86_8136c8a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003801
+      },
+      "writtenOn": "2023-03-22T16:00:49Z",
+      "side": 1,
+      "message": "Hi, I\u0027ll reply on the bug... I think we should rather remove the migration code at this point...",
+      "revId": "7c1f412591d2e7f99fcec8a6ea3c9d766396ac37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
