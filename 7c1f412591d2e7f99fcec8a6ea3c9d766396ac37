@@ -84,6 +84,24 @@
       "message": "As I wrote in the bug, I\u0027d just remove it, unless Sony has a reason to support migrating from android M to android V...",
       "revId": "7c1f412591d2e7f99fcec8a6ea3c9d766396ac37",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "898e72fc_562d0b91",
+        "filename": "src/com/android/providers/contacts/CallLogProvider.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1342,
+      "author": {
+        "id": 1542845
+      },
+      "writtenOn": "2023-03-27T10:01:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14823724_0b94c0d4",
+      "revId": "7c1f412591d2e7f99fcec8a6ea3c9d766396ac37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
