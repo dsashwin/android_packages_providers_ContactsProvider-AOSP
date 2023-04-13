@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52a1db4c_2aa79496",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221112
+      },
+      "writtenOn": "2023-04-13T16:37:29Z",
+      "side": 1,
+      "message": "you were correct, the tests failed where related to the method so I removed that.\nI have run the tests and all pass except:\ncom.android.providers.contacts.CallLogInsertionHelperTest#testInvalidNumber\nexpected:\u003cnull\u003e but was:\u003c+46363849000\u003e\ncom.android.providers.contacts.CallLogInsertionHelperTest#testValidNumber\nexpected:\u003c+16505551212\u003e but was:\u003cnull\u003e\n\nthese tests also fail without this change.",
+      "revId": "9f4d6b56e87a3ad243ca5754c9f85a6c025de761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
