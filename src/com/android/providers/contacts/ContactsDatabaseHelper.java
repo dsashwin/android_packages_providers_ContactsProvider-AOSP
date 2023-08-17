@@ -4199,9 +4199,12 @@ public class ContactsDatabaseHelper extends SQLiteOpenHelper {
         }
 
         Long id = getAccountIdOrNull(accountWithDataSet);
-        if (id != null) {
-            throw new IllegalArgumentException("Account already exists in the table");
+        List<SimAccount> simAccount = getAllSimAccounts();
+        boolean inSimAccount = accountWithDataSet.inSimAccounts(simAccount);
+        if (id != null && inSimAccount) {
+            return id;
         }
+
         final SQLiteStatement insert = getWritableDatabase().compileStatement(
                 "INSERT INTO " + Tables.ACCOUNTS +
                         " (" + AccountsColumns.ACCOUNT_NAME + ", " +
