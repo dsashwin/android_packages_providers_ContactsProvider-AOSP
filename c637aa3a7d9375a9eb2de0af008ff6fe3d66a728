@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a7b5fac_434a6be9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221112
+      },
+      "writtenOn": "2023-09-06T10:07:28Z",
+      "side": 1,
+      "message": "unfortunately there has been little time to write tests, the patch is still valid",
+      "revId": "c637aa3a7d9375a9eb2de0af008ff6fe3d66a728",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
