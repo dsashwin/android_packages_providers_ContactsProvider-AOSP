@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa1a8747_d1fbd84e",
+        "filename": "src/com/android/providers/contacts/PhoneLookupWithStarPrefix.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1221112
+      },
+      "writtenOn": "2023-09-06T11:47:52Z",
+      "side": 1,
+      "message": "this is a bit fishy, need some extra look",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 17
+      },
+      "revId": "5dc0723729051fe7b92083ecb4475aada27bffd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
