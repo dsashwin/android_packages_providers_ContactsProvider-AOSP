@@ -16,6 +16,23 @@
       "message": "unfortunately there has been little time to write tests, the patch is still valid",
       "revId": "c637aa3a7d9375a9eb2de0af008ff6fe3d66a728",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb2501b7_02fc7f6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221112
+      },
+      "writtenOn": "2023-09-07T09:26:52Z",
+      "side": 1,
+      "message": "please have a look, perhaps interesting anyway?",
+      "revId": "c637aa3a7d9375a9eb2de0af008ff6fe3d66a728",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
