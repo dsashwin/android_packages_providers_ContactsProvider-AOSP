@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79b9c250_5d8908c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221112
+      },
+      "writtenOn": "2023-10-06T07:35:10Z",
+      "side": 1,
+      "message": "this is an old Sony bug fix change we have applied for years, the bug is an old one, I do not know Thai but perhaps Google have someone that knows Thai?",
+      "revId": "d2c070d65b55b1a2eb8ccff45ea5b517b9ea0f06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
