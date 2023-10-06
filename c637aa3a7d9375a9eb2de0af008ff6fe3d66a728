@@ -33,6 +33,23 @@
       "message": "please have a look, perhaps interesting anyway?",
       "revId": "c637aa3a7d9375a9eb2de0af008ff6fe3d66a728",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32cb073b_63634ff3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221112
+      },
+      "writtenOn": "2023-10-06T07:17:49Z",
+      "side": 1,
+      "message": "wrong branch",
+      "revId": "c637aa3a7d9375a9eb2de0af008ff6fe3d66a728",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
