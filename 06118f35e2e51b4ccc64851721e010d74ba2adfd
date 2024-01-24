@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60b4d270_1157a683",
+        "filename": "src/com/android/providers/contacts/NameLookupBuilder.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1002609
+      },
+      "writtenOn": "2024-01-24T20:59:13Z",
+      "side": 1,
+      "message": "this comment isn\u0027t complete enough for me to recreate or validate your code.\n\nI assume the way the characters is important, but it\u0027s not clear to me how cvvcvc -\u003e vcvvcc.  This is not taking the first c and moving it to the end.  it\u0027s not swapping the first two chars..  I could keep guessing, but it would be good to actually explain that in comments.",
+      "range": {
+        "startLine": 211,
+        "startChar": 9,
+        "endLine": 211,
+        "endChar": 49
+      },
+      "revId": "06118f35e2e51b4ccc64851721e010d74ba2adfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
