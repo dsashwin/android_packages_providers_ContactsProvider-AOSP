@@ -16,6 +16,23 @@
       "message": "thanks tjstuart@ , I think I need one more approval to get this in right?",
       "revId": "c14418b2d1064fb215dfc4035b40483c8575dde7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be75ca04_8aee72bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2024-01-25T18:13:37Z",
+      "side": 1,
+      "message": "This isn\u0027t something we own specifically; would be good for the CP2 folks (or their delegates) to take a look at.",
+      "revId": "c14418b2d1064fb215dfc4035b40483c8575dde7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
