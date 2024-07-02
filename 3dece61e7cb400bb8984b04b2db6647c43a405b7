@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43de7336_399b4726",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003801
+      },
+      "writtenOn": "2024-07-02T15:26:24Z",
+      "side": 1,
+      "message": "Thanks! And feel free to other team members as well. (Many teams just add the entire team members in the OWNERS)",
+      "revId": "3dece61e7cb400bb8984b04b2db6647c43a405b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
