@@ -135,21 +135,19 @@ public class LocaleSet {
     }
 
     /**
-     * @return true if simplified Chinese is found before Japanese or traditional Chinese.
+     * @return true if simplified/tranditional Chinese is found before Japanese.
      */
     public boolean shouldPreferSimplifiedChinese() {
-        if (isLocaleSimplifiedChinese(getPrimaryLocale())) {
+        if (isLocaleSimplifiedChinese(getPrimaryLocale()) ||
+                isLocaleTraditionalChinese(getPrimaryLocale())) {
             return true;
         }
         for (int i = 0; i < mLocaleList.size(); i++) {
             final Locale l = mLocaleList.get(i);
-            if (isLocaleSimplifiedChinese(l)) {
+            if (isLocaleSimplifiedChinese(l) || isLocaleTraditionalChinese(l)) {
                 return true;
             }
             if (isLanguageJapanese(l)) {
-                return false;
-            }
-            if (isLocaleTraditionalChinese(l)) { // Traditional chinese wins here.
                 return false;
             }
         }
