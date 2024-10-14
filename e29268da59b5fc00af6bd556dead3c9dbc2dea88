@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6a72d96_98acaa56",
+        "filename": "OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1003801
+      },
+      "writtenOn": "2024-10-14T16:14:01Z",
+      "side": 1,
+      "message": "Could you change this to:\n\n```suggestion\n\n# Backup for CP2\nomakoto@google.com #{LAST_RESORT_SUGGESTION}\n```",
+      "revId": "e29268da59b5fc00af6bd556dead3c9dbc2dea88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
