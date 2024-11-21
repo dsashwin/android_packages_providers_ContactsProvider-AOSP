@@ -58,16 +58,10 @@ import java.io.IOException;
     private static int sMaxDisplayPhotoDim;
 
     static {
-        final boolean isExpensiveDevice =
-                MemoryUtils.getTotalMemorySize() >= PhotoSizes.LARGE_RAM_THRESHOLD;
-
         sMaxThumbnailDim = ContactsProperties.thumbnail_size().orElse(
                 PhotoSizes.DEFAULT_THUMBNAIL);
 
-        sMaxDisplayPhotoDim = ContactsProperties.display_photo_size().orElse(
-                isExpensiveDevice
-                        ? PhotoSizes.DEFAULT_DISPLAY_PHOTO_LARGE_MEMORY
-                        : PhotoSizes.DEFAULT_DISPLAY_PHOTO_MEMORY_CONSTRAINED);
+        sMaxDisplayPhotoDim = ContactsProperties.display_photo_size().orElse(PhotoSizes.DEFAULT_DISPLAY_PHOTO_LARGE_MEMORY);
     }
 
     /**
