@@ -8,7 +8,9 @@
 }
 
 # Any class or method annotated with NeededForTesting.
--keep @com.android.providers.contacts.util.NeededForTesting class *
+-keep @com.android.providers.contacts.util.NeededForTesting class * {
+  void <init>();
+}
 -keepclassmembers class * {
 @com.android.providers.contacts.util.NeededForTesting *;
 }
