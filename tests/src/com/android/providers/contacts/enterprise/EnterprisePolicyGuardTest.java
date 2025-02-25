@@ -36,7 +36,7 @@ import androidx.test.filters.SmallTest;
 
 import com.android.providers.contacts.FixedAndroidTestCase;
 
-import org.mockito.Matchers;
+import org.mockito.ArgumentMatchers;
 
 import java.util.Arrays;
 import java.util.List;
