@@ -6991,7 +6991,8 @@ public class ContactsProvider2 extends AbstractContactsProvider
                     }
 
                     if (searchPhoneNumber) {
-                        final String number = PhoneNumberUtils.normalizeNumber(filterParam);
+                        final String number = isPhoneNumber(filterParam)
+                                ? PhoneNumberUtils.normalizeNumber(filterParam) : null;
                         if (!TextUtils.isEmpty(number)) {
                             if (hasCondition) {
                                 sb.append(" OR ");
@@ -7275,7 +7276,8 @@ public class ContactsProvider2 extends AbstractContactsProvider
 
                 // All contacts where the phone number matches the query (determined by checking
                 // Tables.PHONE_LOOKUP
-                final String number = PhoneNumberUtils.normalizeNumber(filterParam);
+                final String number = isPhoneNumber(filterParam)
+                                ? PhoneNumberUtils.normalizeNumber(filterParam) : null;
                 if (!TextUtils.isEmpty(number)) {
                     sb.append("UNION SELECT DISTINCT " + RawContacts.CONTACT_ID +
                             " FROM " + Tables.PHONE_LOOKUP + " JOIN " + Tables.RAW_CONTACTS +

@@ -10335,4 +10335,36 @@ public class ContactsProvider2Test extends BaseContactsProvider2Test {
         }
         return false;
     }
+
+    public void testPhonesFilterNoT9ForPureLetters() {
+        final long rawContactId1 = RawContactUtil.createRawContactWithName(mResolver, "Alice",
+                null, TestUtil.ACCOUNT_1);
+        insertPhoneNumber(rawContactId1, "323-123-4567");
+
+        final long rawContactId2 = RawContactUtil.createRawContactWithName(mResolver, "Dad",
+                null, TestUtil.ACCOUNT_1);
+        insertPhoneNumber(rawContactId2, "555-123-4567");
+
+        // Search for "Dad".
+        // Before fix: Matches "Alice" (via T9 "323") and "Dad" (via name).
+        // After fix: Matches only "Dad" (via name).
+        final Uri filterUri = Uri.withAppendedPath(Phone.CONTENT_FILTER_URI, "Dad");
+
+        ContentValues values2 = new ContentValues();
+        values2.put(Contacts.DISPLAY_NAME, "Dad");
+        values2.put(Phone.NUMBER, "555-123-4567");
+
+        assertStoredValues(filterUri, values2);
+
+        // Ensure Alice is NOT in the results
+        Cursor cursor = mResolver.query(filterUri, null, null, null, null);
+        try {
+            while (cursor.moveToNext()) {
+                String name = cursor.getString(cursor.getColumnIndex(Contacts.DISPLAY_NAME));
+                assertFalse("Alice should not be matched by 'Dad' T9", "Alice".equals(name));
+            }
+        } finally {
+            cursor.close();
+        }
+    }
 }
